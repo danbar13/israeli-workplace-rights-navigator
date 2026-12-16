@@ -1551,11 +1551,12 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
   // 9. שעות נוספות ושכר מינימום 2026 (Overtime & Minimum Wage)
   // =============================================================
   if (
-    hasHebrewWord(normalized, ['מינימום', 'שכר מינימום', 'נוספות', 'שעות נוספות', 'ערך שעה', '42 שעות', '182']) ||
+    !normalized.includes('נוער') && !normalized.includes('נער') && !normalized.includes('קטין') &&
+    (hasHebrewWord(normalized, ['מינימום', 'שכר מינימום', 'נוספות', 'שעות נוספות', 'ערך שעה', '42 שעות', '182']) ||
     normalized.includes('שכר מינימום 2026') ||
     normalized.includes('שעות נוספות') ||
     normalized.includes('תעריף שעה') ||
-    normalized.includes('6443')
+    normalized.includes('6443'))
   ) {
     if (zone === 'employee') {
       return {

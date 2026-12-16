@@ -126,11 +126,11 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Navigation Links (Wide Desktop xl+) */}
-          <nav className="hidden xl:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-2xl border border-slate-200/60 dark:border-slate-700/60 shrink-0">
+          <nav className="hidden xl:flex items-center gap-0.5 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-2xl border border-slate-200/60 dark:border-slate-700/60 shrink-0">
             <button
               onClick={() => setActiveTab('chat')}
               title="שאל כל שאלה במלל חופשי וקבל תשובה מיידית"
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
                 activeTab === 'chat'
                   ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
@@ -142,7 +142,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={() => setActiveTab('categories')}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
                 activeTab === 'categories'
                   ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
@@ -154,7 +154,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={() => setActiveTab('calculators')}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
                 activeTab === 'calculators'
                   ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
@@ -166,7 +166,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={() => setActiveTab('search')}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
                 activeTab === 'search'
                   ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
@@ -178,7 +178,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={() => setActiveTab('laws')}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
                 activeTab === 'laws'
                   ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
@@ -190,24 +190,24 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Left Action buttons (RTL end) */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             
             {/* Dark Mode Toggle Button */}
             <button
               onClick={toggleDarkMode}
-              className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-2 cursor-pointer shadow-2xs font-bold text-xs"
+              className="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5 cursor-pointer shadow-2xs font-bold text-xs whitespace-nowrap"
               aria-label={isDark ? 'מעבר לתצוגת יום' : 'מעבר לתצוגת לילה'}
               title={isDark ? 'מעבר למצב יום' : 'מעבר למצב לילה'}
             >
               {isDark ? (
                 <>
                   <Sun className="w-4 h-4 text-amber-400 animate-spin-slow" />
-                  <span className="text-amber-300 hidden md:inline">מצב יום</span>
+                  <span className="text-amber-300 hidden md:inline xl:hidden 2xl:inline">מצב יום</span>
                 </>
               ) : (
                 <>
                   <Moon className="w-4 h-4 text-slate-700" />
-                  <span className="text-slate-700 hidden md:inline">מצב לילה</span>
+                  <span className="text-slate-700 hidden md:inline xl:hidden 2xl:inline">מצב לילה</span>
                 </>
               )}
             </button>
@@ -215,10 +215,10 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Legal Disclaimer Modal Button */}
             <button
               onClick={onOpenDisclaimer}
-              className="text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-800/60 px-3 py-2 rounded-xl flex items-center gap-1.5 transition cursor-pointer"
+              className="text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-800/60 px-2.5 py-2 rounded-xl flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap"
               title="קרא את ההבהרה המשפטית"
             >
-              <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+              <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
               <span className="hidden sm:inline">הבהרה משפטית</span>
             </button>
 
@@ -227,7 +227,7 @@ export const Header: React.FC<HeaderProps> = ({
               href="https://www.kolzchut.org.il/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-slate-700 hover:text-brand-700 px-3 py-2 rounded-xl transition border border-slate-200 dark:border-slate-700"
+              className="hidden sm:inline-flex xl:hidden 2xl:inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-slate-700 hover:text-brand-700 px-2.5 py-2 rounded-xl transition border border-slate-200 dark:border-slate-700 whitespace-nowrap"
             >
               <span>כל זכות</span>
               <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
