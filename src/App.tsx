@@ -15,7 +15,8 @@ import {
   InteractiveChat 
 } from './components/InteractiveChat';
 import { 
-  Calculators 
+  Calculators,
+  CalculatorTab 
 } from './components/Calculators';
 import { 
   SmartSearch 
@@ -48,12 +49,35 @@ import {
   PiggyBank
 } from 'lucide-react';
 import { UserZone } from './data/laborRightsData';
+import { SuggestedAction } from './data/qaEngine';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<'categories' | 'chat' | 'calculators' | 'search' | 'laws'>('categories');
+  const [targetCalculatorTab, setTargetCalculatorTab] = useState<CalculatorTab>('split');
+  const [targetCategoryId, setTargetCategoryId] = useState<string | null | undefined>(undefined);
+  const [targetTopicId, setTargetTopicId] = useState<string | null>(null);
+  const [navKey, setNavKey] = useState<number>(0);
 
   const handleSetActiveTab = (tab: 'categories' | 'chat' | 'calculators' | 'search' | 'laws') => {
+    setTargetTopicId(null);
+    setTargetCategoryId(undefined);
     setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const handleNavigateAction = (action: SuggestedAction) => {
+    if (action.tab === 'calculators' && action.calculatorTab) {
+      setTargetCalculatorTab(action.calculatorTab);
+    }
+    if (action.tab === 'categories') {
+      setTargetCategoryId(action.categoryId ?? null);
+      setTargetTopicId(action.topicId ?? null);
+    } else {
+      setTargetTopicId(null);
+      setTargetCategoryId(undefined);
+    }
+    setNavKey((k) => k + 1);
+    setActiveTab(action.tab);
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
@@ -348,13 +372,26 @@ export function App() {
         )}
 
         {/* Tab View 1: Categories & Topics Catalog */}
-        {activeTab === 'categories' && <CategoriesGrid zone={zone} />}
+        {activeTab === 'categories' && (
+          <CategoriesGrid
+            zone={zone}
+            initialCategoryId={targetCategoryId}
+            initialTopicId={targetTopicId}
+            navKey={navKey}
+          />
+        )}
 
         {/* Tab View 2: Interactive Scenario Chat / Q&A */}
-        {activeTab === 'chat' && <InteractiveChat zone={zone} onNavigateTab={(tab) => setActiveTab(tab)} />}
+        {activeTab === 'chat' && <InteractiveChat zone={zone} onNavigateAction={handleNavigateAction} />}
 
         {/* Tab View 3: Calculators */}
-        {activeTab === 'calculators' && <Calculators zone={zone} />}
+        {activeTab === 'calculators' && (
+          <Calculators
+            zone={zone}
+            initialTab={targetCalculatorTab}
+            navKey={navKey}
+          />
+        )}
 
         {/* Tab View 4: Smart Search */}
         {activeTab === 'search' && <SmartSearch zone={zone} />}

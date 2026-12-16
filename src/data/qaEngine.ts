@@ -1,15 +1,31 @@
 import { UserZone, TOPICS_DATA, CATEGORIES, RightTopic } from './laborRightsData';
 
+export type CalculatorTabId =
+  | 'split'
+  | 'weekend'
+  | 'eilat_tax'
+  | 'housing'
+  | 'hotel_pension'
+  | 'severance'
+  | 'vacation'
+  | 'convalescence'
+  | 'minwage';
+
+export interface SuggestedAction {
+  label: string;
+  tab: 'categories' | 'calculators' | 'laws' | 'search';
+  calculatorTab?: CalculatorTabId;
+  categoryId?: string;
+  topicId?: string;
+}
+
 export interface AnswerResponse {
   summary: string;
   legalBasis: string;
   rulesAndCalculation: string[];
   pitfallsAndWarnings?: string[];
   recommendedSteps?: string[];
-  suggestedAction?: {
-    label: string;
-    tab: 'categories' | 'calculators' | 'laws' | 'search';
-  };
+  suggestedAction?: SuggestedAction;
   followUpQuestions?: string[];
   sourceNote: string;
   isFallback: boolean;
@@ -77,7 +93,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת כרטיס מידע: שבת וחג',
-          tab: 'categories'
+          tab: 'categories',
+          categoryId: 'weekend-holidays',
+          topicId: 'weekend-holiday-rates'
         },
         followUpQuestions: [
           'האם מותר להעסיק 7 שבתות ברצף למי שאינו שומר?',
@@ -179,8 +197,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'אם המלון מסרב או מאיים, פנה לוועד העובדים, להסתדרות עובדי האירוח והמלונאות, או הגש תלונה לאגף האכיפה במשרד העבודה.'
         ],
         suggestedAction: {
-          label: 'לצפייה בחישוב שעות שבת וזכויות מנוחה',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון שעות שבת וחג',
+          tab: 'calculators',
+
         },
         followUpQuestions: [
           'האם מותר לחייב עובד לעבוד 7 ימים ברצף בלי יום מנוחה?',
@@ -212,8 +231,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'עדכון נהלי מחלקות משק, מזון ומשקאות וקבלה לגבי גבולות השיבוץ בשבת לפי ההיתר הענפי.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שעות שבת ומנוחה',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון שעות שבת וחג',
+          tab: 'calculators',
+
         },
         followUpQuestions: [
           'מהן ההשלכות המשפטיות של העסקת עובד 7 ימים רצופים בשבוע?',
@@ -272,8 +292,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'שמור עותק מסידור העבודה השבועי ומדוח הנוכחות.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שעות נוספות ומנוחה',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון שעות שבת ומנוחה',
+          tab: 'calculators',
+          calculatorTab: 'weekend'
         },
         followUpQuestions: [
           'האם מותר להעסיק 7 שבתות ברצף במלון?',
@@ -302,8 +323,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'איסור על מנהלי מחלקות לאשר משמרות ביום השביעי ללא אישור מראש של סמנכ"ל משאבי אנוש.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שעות שבת ומנוחה',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון שעות שבת וחג',
+          tab: 'calculators',
+
         },
         followUpQuestions: [
           'מה ההשלכות של העסקת עובד 7 שבתות ברצף במלון?',
@@ -349,7 +371,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת מחשבון שעות שבת וחג',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'weekend'
         },
         followUpQuestions: [
           'האם מותר להעסיק 7 שבתות ברצף במלון?',
@@ -379,7 +402,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת מחשבון שעות שבת וחג',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'weekend'
         },
         followUpQuestions: [
           'מה תנאי היתר המלונאות להעסקה בשבת?',
@@ -428,8 +452,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'שמור את דוחות השעות: אם עבדת בפועל, דרוש תשלום שעות נוספות על כל שעות המשמרת השנייה.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שעות נוספות',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון פיצול משמרות ומנוחה בין ימים',
+          tab: 'calculators',
+          calculatorTab: 'split'
         },
         followUpQuestions: [
           'איך מחשבים פיצול משמרות במלון (כלל 7=8)?',
@@ -458,8 +483,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'כיול מנוע השכר לחשב שעות נוספות רציפות במקרים חריגים שבהם הועסק עובד ללא הפסקה של 8 שעות.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שעות נוספות',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון פיצול משמרות ומנוחה בין ימים',
+          tab: 'calculators',
+          calculatorTab: 'split'
         },
         followUpQuestions: [
           'כיצד מיושם קיצור שבוע עבודה ל-176 שעות במלונאות?',
@@ -509,8 +535,10 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'וודא שבדוח הנוכחות ובמשכורת שולמו לך שעות המשמרת שבוטלה או דמי התייצבות.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שעות שכר ונוכחות',
-          tab: 'calculators'
+          label: 'לפתיחת כרטיס מידע: משמרות וסידור עבודה',
+          tab: 'categories',
+          categoryId: 'split-shifts',
+          topicId: 'split-shifts-hotel'
         },
         followUpQuestions: [
           'איך מחשבים פיצול משמרות במלון (כלל 7=8)?',
@@ -539,8 +567,10 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'הגדרת סמל שכר "דמי התייצבות / ביטול משמרת" לתשלום פיצוי במערכת השכר.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שעות שכר',
-          tab: 'calculators'
+          label: 'לפתיחת כרטיס מידע: משמרות וסידור עבודה',
+          tab: 'categories',
+          categoryId: 'split-shifts',
+          topicId: 'split-shifts-hotel'
         },
         followUpQuestions: [
           'מה תנאי פיצול משמרות במלונאות (כלל 7=8)?',
@@ -592,8 +622,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'פנה בכתב למחלקת משאבי אנוש ודרוש החזר מיידי של הסכום שנוכה בניגוד לסעיף 25 לחוק הגנת השכר.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שכר ובדיקת תלוש',
-          tab: 'calculators'
+          label: 'לבדיקת תקרות ניכוי במחשבון מגורים וכלכלה',
+          tab: 'calculators',
+          calculatorTab: 'housing'
         },
         followUpQuestions: [
           'כמה מותר למלון להוריד לי על מגורים ואוכל?',
@@ -673,8 +704,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'אם דורשים ממך לעבוד מעבר ל-12 שעות, סרב והתרע על האיסור בחוק שעות עבודה ומנוחה.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שעות נוספות',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון פיצול משמרות ומנוחה בין ימים',
+          tab: 'calculators',
+          calculatorTab: 'split'
         },
         followUpQuestions: [
           'איך משלמים על שעות נוספות בשבת (175% ו-200%)?',
@@ -703,8 +735,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'מעקב שבועי אחר עובדים המתקרבים לתקרת 16 שעות נוספות שבועיות.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שעות נוספות ושכר',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון פיצול משמרות ושעות נוספות',
+          tab: 'calculators',
+
         },
         followUpQuestions: [
           'כיצד מחושבות שעות נוספות בשבת לפי הלכת כהן?',
@@ -753,7 +786,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת מחשבון חופשה שנתית',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'vacation'
         },
         followUpQuestions: [
           'כמה ימי חופשה שנתית מגיעים לי לפי ותק?',
@@ -783,7 +817,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת מחשבון חופשה שנתית',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'vacation'
         },
         followUpQuestions: [
           'מה כללי התיישנות פדיון חופשה בבית הדין לעבודה?',
@@ -836,8 +871,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'בדוק שבחודשים עם טיפים נמוכים המלון השלים לך לשכר מינימום מלא כחוק.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שכר מינימום ופנסיה',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון שכר מינימום 2026',
+          tab: 'calculators',
+          calculatorTab: 'minwage'
         },
         followUpQuestions: [
           'מה תוספת אילת ומי זכאי לה?',
@@ -867,8 +903,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'הזרמת נתוני הטיפים למערכת השכר כרכיב חייב סוציאליות מלאות.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון פנסיה ושכר מינימום',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון פנסיה ופיצויים במלונאות',
+          tab: 'calculators',
+          calculatorTab: 'hotel_pension'
         },
         followUpQuestions: [
           'מה שכר המינימום המעודכן לשנת 2026 לפי מחלק 176?',
@@ -912,8 +949,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'אם השלמת את תקופת הוותק הנדרשת והתוספת לא מופיעה, פנה בכתב למחלקת משאבי אנוש עם הפניה לסעיף 9 להסכם.'
         ],
         suggestedAction: {
-          label: 'לצפייה בחישובים במחשבון השכר',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון תוספת אילת והטבות מס',
+          tab: 'calculators',
+          calculatorTab: 'eilat_tax'
         },
         followUpQuestions: [
           'כמה שווה זיכוי מס 10% לתושבי אילת לפי סעיף 11?',
@@ -943,8 +981,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'הפעלת דוח מעקב ותק חודשי לעובדים שהשלימו 36 חודשים לצורך הזנה אוטומטית.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שכר ומשרה ענפי',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון תוספת אילת והטבות מס',
+          tab: 'calculators',
+          calculatorTab: 'eilat_tax'
         },
         followUpQuestions: [
           'מהן תקרות הניכוי המותרות משכר על מגורי עובדים וארוחות?',
@@ -990,7 +1029,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לחישוב שעות מדויק במחשבון פיצול משמרות',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'split'
         },
         followUpQuestions: [
           'איך משלמים על שעות נוספות במשמרת שבת (175% ו-200%)?',
@@ -1021,7 +1061,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת מחשבון פיצול משמרות ושעות נוספות',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'split'
         },
         followUpQuestions: [
           'מהן שעות העבודה במשמרת לילה במלונאות (7 שעות שכר 8)?',
@@ -1067,7 +1108,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לחישוב החיסכון החודשי במחשבון המס',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'eilat_tax'
         },
         followUpQuestions: [
           'כמה מגיע לי בתוספת אילת (383.09 ₪ לחודש)?',
@@ -1098,7 +1140,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת מחשבון הטבות מס אילת',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'eilat_tax'
         },
         followUpQuestions: [
           'מהן תקרות הניכוי המותרות למגורי עובדים וכלכלה?',
@@ -1144,7 +1187,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת מחשבון תקרות ניכוי דיור וכלכלה',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'housing'
         },
         followUpQuestions: [
           'מה תוספת אילת שמגיעה לי (383.09 ₪)?',
@@ -1175,7 +1219,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת מחשבון תקרות ניכוי דיור וכלכלה',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'housing'
         },
         followUpQuestions: [
           'מה תוספת אילת ומהן פעימות השכר העדכניות?',
@@ -1223,7 +1268,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לחישוב שעות שבת וחג במחשבון',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'weekend'
         },
         followUpQuestions: [
           'איך מחשבים פיצול משמרות במלון (כלל 7=8 שעות)?',
@@ -1254,7 +1300,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת מחשבון שעות שבת וחג',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'weekend'
         },
         followUpQuestions: [
           'כיצד מיושם קיצור המשרה ל-176 שעות חודשיות במלונאות?',
@@ -1295,8 +1342,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'פנה למחלקת שכר עם הגיעך לוותק 36 חודשים להסדרת קרן ההשתלמות.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון פנסיה ופיצויים',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון פנסיה והשתלמות מלונות',
+          tab: 'calculators',
+          calculatorTab: 'hotel_pension'
         },
         followUpQuestions: [
           'מה קורה לפיצויי הפיטורים אם התפטרתי בעצמי?',
@@ -1326,8 +1374,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'דוח מעקב ותק חודשי לזיהוי עובדים שמלאו להם 36 חודשי עבודה לפתיחת קרן השתלמות ועדכון מחלק 176.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון פנסיה ופיצויים',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון פנסיה והשתלמות מלונות',
+          tab: 'calculators',
+          calculatorTab: 'hotel_pension'
         },
         followUpQuestions: [
           'מה הכללים בפיטורים ללא שימוע ופיצוי ללא נזק?',
@@ -1371,8 +1420,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'בעת סיום עבודה וודא שכל ימי החופשה הנותרים נפרעו בשורת "פדיון חופשה" בתלוש הגמר.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון חופשה שנתית ופדיון',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון חופשה שנתית',
+          tab: 'calculators',
+          calculatorTab: 'vacation'
         },
         followUpQuestions: [
           'איך מחושבים ימי מחלה ודמי מחלה?',
@@ -1403,7 +1453,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת מחשבון חופשה שנתית',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'vacation'
         },
         followUpQuestions: [
           'מהם כללי התיישנות פדיון חופשה בבית הדין לעבודה?',
@@ -1447,8 +1498,10 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'וודא שבתלוש השכר מופיעה יתרת ימי המחלה המעודכנת שנצברה לזכותך.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון ימי מחלה ומדרגות תשלום',
-          tab: 'calculators'
+          label: 'לפתיחת כרטיס מידע: ימי מחלה ומחלת ילד',
+          tab: 'categories',
+          categoryId: 'sick-leave',
+          topicId: 'sick-leave-rights'
         },
         followUpQuestions: [
           'כמה ימי חופשה שנתית מגיעים לי ומתי ניתן לפדותם?',
@@ -1477,8 +1530,10 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'סנכרון מדרגות תשלום אוטומטיות (0-50-100) בתוכנת השכר.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון ימי מחלה',
-          tab: 'calculators'
+          label: 'לפתיחת כרטיס מידע: ימי מחלה ומחלת ילד',
+          tab: 'categories',
+          categoryId: 'sick-leave',
+          topicId: 'sick-leave-rights'
         },
         followUpQuestions: [
           'מה כללי שימוע לפני פיטורים והודעה מוקדמת?',
@@ -1522,8 +1577,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'השווה מדי חודש את שעות הנוכחות בדוח מול שורות השעות הנוספות בתלוש השכר.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שעות נוספות ושכר מינימום',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון שכר מינימום 2026',
+          tab: 'calculators',
+          calculatorTab: 'minwage'
         },
         followUpQuestions: [
           'איך מחשבים פיצול משמרות במלון (כלל 7=8)?',
@@ -1553,8 +1609,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'עדכון טבלאות השכר ל-6,443.85 ₪ וכיול מחלק 176 לעובדים הזכאים.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שעות נוספות ושכר',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון שכר מינימום 2026',
+          tab: 'calculators',
+          calculatorTab: 'minwage'
         },
         followUpQuestions: [
           'כיצד מחושב יום מפוצל במלונאות (7 שעות שכר 8)?',
@@ -1598,7 +1655,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת מחשבון דמי הבראה מעודכן',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'convalescence'
         },
         followUpQuestions: [
           'כמה ימי חופשה שנתית מגיעים לי?',
@@ -1627,8 +1685,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'בדיקת זכאות ותק לעובדים שסיימו שנת עבודה ראשונה לחישוב מועד הזכאות.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון דמי הבראה',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון דמי הבראה 2026',
+          tab: 'calculators',
+          calculatorTab: 'convalescence'
         },
         followUpQuestions: [
           'מה תקרות מס על פיצויי פיטורים 2026 (13,750 ₪)?',
@@ -1672,8 +1731,10 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'רשום לעצמך נקודות להשמעה, דרוש עריכת פרוטוקול ובקש העתק חתום ממנו בסיום השיחה.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון הודעה מוקדמת ופיצויים',
-          tab: 'calculators'
+          label: 'לפתיחת כרטיס מידע: שימוע והודעה מוקדמת',
+          tab: 'categories',
+          categoryId: 'notice-hearing',
+          topicId: 'hearing-notice'
         },
         followUpQuestions: [
           'מתי מגיעים פיצויי פיטורים מלאים ואיך עובד סעיף 14?',
@@ -1702,8 +1763,10 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'תיעוד פרוטוקול מלא ושמירת חתימת העובד או תיעוד סירובו לחתום.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון הודעה מוקדמת',
-          tab: 'calculators'
+          label: 'לפתיחת כרטיס מידע: שימוע והודעה מוקדמת',
+          tab: 'categories',
+          categoryId: 'notice-hearing',
+          topicId: 'hearing-notice'
         },
         followUpQuestions: [
           'מה תקרת הפטור ממס על פיצויי פיטורים לשנת 2026 (13,750 ₪)?',
@@ -1747,8 +1810,10 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'וודא שכל הטיפים שעוברים דרך קופת המלון משוקפים במלואם בתלוש השכר ומזכים בהפרשות סוציאליות.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון החזר נסיעות',
-          tab: 'calculators'
+          label: 'לפתיחת כרטיס מידע: נסיעות, טיפים ותלוש שכר',
+          tab: 'categories',
+          categoryId: 'travel-slip',
+          topicId: 'travel-slip-tips'
         },
         followUpQuestions: [
           'מה שכר המינימום המעודכן לשנת 2026 (6,443.85 ₪)?',
@@ -1777,8 +1842,10 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'בדיקת שלמות הנתונים בדוחות תלושי השכר החודשיים לווידוא עמידה בהוראות תיקון 24.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שכר ותלוש',
-          tab: 'calculators'
+          label: 'לפתיחת כרטיס מידע: נסיעות, טיפים ותלוש שכר',
+          tab: 'categories',
+          categoryId: 'travel-slip',
+          topicId: 'travel-slip-tips'
         },
         followUpQuestions: [
           'מה תקרות הניכוי המותרות משכר על מגורי עובדים וארוחות?',
@@ -1823,8 +1890,10 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'וודאי שמחלקת השכר ממשיכה להפריש לקרן הפנסיה ולפיצויים בתקופת חופשת הלידה בתשלום.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון תקופת לידה והורות',
-          tab: 'calculators'
+          label: 'לפתיחת כרטיס מידע: תקופת לידה והורות',
+          tab: 'categories',
+          categoryId: 'parenting-maternity',
+          topicId: 'parenting-maternity-rights'
         },
         followUpQuestions: [
           'מה תוספת אילת (383.09 ₪ לחודש)?',
@@ -1854,8 +1923,10 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'שיבוץ חוזר של העובדת לתפקידה הקודם ולתנאי שכרה המקוריים עם תום חופשת הלידה.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון תקופת לידה והורות',
-          tab: 'calculators'
+          label: 'לפתיחת כרטיס מידע: תקופת לידה והורות',
+          tab: 'categories',
+          categoryId: 'parenting-maternity',
+          topicId: 'parenting-maternity-rights'
         },
         followUpQuestions: [
           'מה כללי שימוע לפני פיטורים?',
@@ -1898,8 +1969,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'וודא שסידור ההסעה בסיום משמרת הלילה הוגדר מראש על ידי המלון.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שכר מינימום לנוער',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון שכר מינימום 2026 ונוער',
+          tab: 'calculators',
+          calculatorTab: 'minwage'
         },
         followUpQuestions: [
           'מה תוספת אילת והאם היא מגיעה גם לנוער?',
@@ -1929,8 +2001,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'שמירת תיק אישורים רפואיים ואישורי גיל מסודר לכל עובד נוער טרם תחילת עבודתו.'
         ],
         suggestedAction: {
-          label: 'לפתיחת מחשבון שכר מינימום לנוער',
-          tab: 'calculators'
+          label: 'לפתיחת מחשבון שכר מינימום 2026 ונוער',
+          tab: 'calculators',
+          calculatorTab: 'minwage'
         },
         followUpQuestions: [
           'מה תקרות הניכוי המותרות על ארוחות בחדר אוכל?',
@@ -2047,8 +2120,10 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
           'תעד/י לעצמך בכתב את מועדי האירועים, שמות עדים ושיחות שהתקיימו.'
         ],
         suggestedAction: {
-          label: 'לצפייה בהרחבה בנושא שוויון ומניעת הטרדה',
-          tab: 'laws'
+          label: 'לפתיחת כרטיס מידע: הטרדה מינית ושוויון',
+          tab: 'categories',
+          categoryId: 'harassment-equality',
+          topicId: 'harassment-equality-topic'
         },
         followUpQuestions: [
           'מה תוספת אילת (383.09 ₪ לחודש)?',
@@ -2121,7 +2196,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת מחשבון פיצויי פיטורים וסעיף 14',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'severance'
         },
         followUpQuestions: [
           'כמה ימי הודעה מוקדמת אני חייב לתת אם אני מתפטר?',
@@ -2151,7 +2227,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
         ],
         suggestedAction: {
           label: 'לפתיחת מחשבון פיצויי פיטורים',
-          tab: 'calculators'
+          tab: 'calculators',
+          calculatorTab: 'severance'
         },
         followUpQuestions: [
           'מה כללי שימוע לפני פיטורים והודעה מוקדמת?',
@@ -2204,7 +2281,9 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
       ],
       suggestedAction: {
         label: `לצפייה בכרטיס המידע המלא: ${t.title}`,
-        tab: 'categories'
+        tab: 'categories',
+        categoryId: t.categoryId,
+        topicId: t.id
       },
       followUpQuestions: [
         'מה תוספת אילת (383.09 ₪ לחודש)?',
@@ -2242,7 +2321,8 @@ export function answerLaborQuestion(query: string, zone: UserZone = 'employee'):
     ],
     suggestedAction: {
       label: 'לפתיחת מחשבוני הזכויות והשכר בפורטל',
-      tab: 'calculators'
+      tab: 'calculators',
+      calculatorTab: 'split'
     },
     followUpQuestions: [
       'כמה זה תוספת אילת והאם חייבים כתובת בת"ז?',

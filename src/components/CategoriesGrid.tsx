@@ -27,15 +27,47 @@ import { TopicDetailModal } from './TopicDetailModal';
 
 interface CategoriesGridProps {
   zone: UserZone;
+  initialCategoryId?: string | null;
+  initialTopicId?: string | null;
+  navKey?: number;
 }
 
-export const CategoriesGrid: React.FC<CategoriesGridProps> = ({ zone }) => {
+export const CategoriesGrid: React.FC<CategoriesGridProps> = ({
+  zone,
+  initialCategoryId,
+  initialTopicId,
+  navKey = 0
+}) => {
   // In Employee Zone, default selected category is 'eilat-special', in HR Zone it shows all by default
   const [selectedCategory, setSelectedCategory] = useState<string | null>(() => {
+    if (initialCategoryId !== undefined) return initialCategoryId;
     return zone === 'employee' ? 'eilat-special' : null;
   });
   const [selectedScope, setSelectedScope] = useState<RightScope | 'all'>('all');
-  const [selectedTopic, setSelectedTopic] = useState<RightTopic | null>(null);
+  const [selectedTopic, setSelectedTopic] = useState<RightTopic | null>(() => {
+    if (initialTopicId) {
+      return TOPICS_DATA.find((t) => t.id === initialTopicId) || null;
+    }
+    return null;
+  });
+
+  // Sync deep-linked category / topic when navigated from chat
+  useEffect(() => {
+    if (navKey > 0) {
+      if (initialCategoryId !== undefined) {
+        setSelectedCategory(initialCategoryId);
+        setSelectedScope('all');
+      }
+      if (initialTopicId) {
+        const matched = TOPICS_DATA.find((t) => t.id === initialTopicId) || null;
+        setSelectedTopic(matched);
+        if (matched && !initialCategoryId) {
+          setSelectedCategory(matched.categoryId);
+          setSelectedScope('all');
+        }
+      }
+    }
+  }, [initialCategoryId, initialTopicId, navKey]);
 
   // Sync category if zone changes
   useEffect(() => {

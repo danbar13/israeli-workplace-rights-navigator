@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Calculator, 
   HelpCircle, 
@@ -22,14 +22,35 @@ import {
 } from 'lucide-react';
 import { UserZone } from '../data/laborRightsData';
 
+export type CalculatorTab =
+  | 'split'
+  | 'weekend'
+  | 'eilat_tax'
+  | 'housing'
+  | 'hotel_pension'
+  | 'severance'
+  | 'vacation'
+  | 'convalescence'
+  | 'minwage';
+
 interface CalculatorsProps {
   zone?: UserZone;
+  initialTab?: CalculatorTab;
+  navKey?: number;
 }
 
-export const Calculators: React.FC<CalculatorsProps> = ({ zone = 'employee' }) => {
-  const [activeTab, setActiveTab] = useState<
-    'split' | 'weekend' | 'eilat_tax' | 'housing' | 'hotel_pension' | 'severance' | 'vacation' | 'convalescence' | 'minwage'
-  >('split');
+export const Calculators: React.FC<CalculatorsProps> = ({
+  zone = 'employee',
+  initialTab = 'split',
+  navKey = 0
+}) => {
+  const [activeTab, setActiveTab] = useState<CalculatorTab>(initialTab);
+
+  useEffect(() => {
+    if (initialTab) {
+      setActiveTab(initialTab);
+    }
+  }, [initialTab, navKey]);
 
   // 1. Split Shift State
   const [splitMorningHours, setSplitMorningHours] = useState<number>(4);
@@ -267,6 +288,30 @@ export const Calculators: React.FC<CalculatorsProps> = ({ zone = 'employee' }) =
         >
           <Coffee className="w-4 h-4" />
           <span>הבראה 2026</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('vacation')}
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
+            activeTab === 'vacation'
+              ? 'bg-sky-700 text-white shadow-xs'
+              : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
+          }`}
+        >
+          <Sun className={`w-4 h-4 ${activeTab === 'vacation' ? 'text-white' : 'text-amber-600 dark:text-amber-400'}`} />
+          <span>חופשה שנתית</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('minwage')}
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
+            activeTab === 'minwage'
+              ? 'bg-emerald-700 text-white shadow-xs'
+              : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
+          }`}
+        >
+          <Coins className={`w-4 h-4 ${activeTab === 'minwage' ? 'text-white' : 'text-emerald-600 dark:text-emerald-400'}`} />
+          <span>שכר מינימום 2026 ונוער</span>
         </button>
       </div>
 
@@ -943,6 +988,149 @@ export const Calculators: React.FC<CalculatorsProps> = ({ zone = 'employee' }) =
               {formatNIS(convalescencePay)}
             </span>
           </div>
+        </div>
+      )}
+
+      {/* Tab 8: Annual Vacation Calculator */}
+      {activeTab === 'vacation' && (
+        <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+          <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Sun className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+              <span>מחשבון זכאות ימי חופשה שנתית (חוק חופשה שנתית)</span>
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              חישוב מכסת ימי החופשה השנתית (נטו — ימי עבודה בפועל) לפי שנות הוותק במקום העבודה והיקף שבוע העבודה (5 או 6 ימים).
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                שנת ותק במקום העבודה:
+              </label>
+              <input
+                type="number"
+                min="1"
+                max="30"
+                value={vacationTenure}
+                onChange={(e) => setVacationTenure(Math.max(1, Number(e.target.value) || 1))}
+                className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-sm font-mono text-slate-900 dark:text-white"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                מתכונת שבוע עבודה:
+              </label>
+              <select
+                value={workDaysPerWeek}
+                onChange={(e) => setWorkDaysPerWeek(Number(e.target.value) as 5 | 6)}
+                className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-900 dark:text-white"
+              >
+                <option value={5}>שבוע עבודה בן 5 ימים (א'-ה')</option>
+                <option value={6}>שבוע עבודה בן 6 ימים (כולל שישי/שבת)</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="p-5 bg-sky-50 dark:bg-sky-950/40 rounded-3xl border border-sky-300 dark:border-sky-800 text-center">
+              <span className="text-xs text-sky-900 dark:text-sky-300 block font-bold">
+                מכסת ימי חופשה שנתית ({workDaysPerWeek === 5 ? 'ימי עבודה נטו' : 'ימים קלנדריים / ברוטו'})
+              </span>
+              <span className="text-3xl font-black text-sky-950 dark:text-white font-mono mt-2 block">
+                {calculatedVacationDays} ימים בשנה
+              </span>
+            </div>
+
+            <div className="p-5 bg-slate-50 dark:bg-slate-800/60 rounded-3xl border border-slate-200 dark:border-slate-700 text-center">
+              <span className="text-xs text-slate-600 dark:text-slate-300 block font-bold">
+                צבירה חודשית משוערת (משרה מלאה)
+              </span>
+              <span className="text-3xl font-black text-slate-900 dark:text-white font-mono mt-2 block">
+                {(calculatedVacationDays / 12).toFixed(2)} ימים/חודש
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 9: Minimum Wage 2026 (Adult & Youth) */}
+      {activeTab === 'minwage' && (
+        <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+          <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Coins className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+              <span>מחשבון שכר מינימום 2026 — מבוגרים ובני נוער</span>
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              תעריפי שכר מינימום מעודכנים מ-01.04.2026 למבוגרים (מחלק 182 במשק / 176 בענף המלונאות) ולבני נוער לפי גיל (מחלק 173).
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            {[
+              { id: 'adult', label: 'מבוגר (18+)', monthly: 6443.85, hourly: 35.40, hotelHourly: 36.61, divisor: '182 שעות (176 במלונאות)' },
+              { id: 'youth18', label: 'נוער (17–18 / 83%)', monthly: 5348.40, hourly: 30.92, hotelHourly: 30.92, divisor: '173 שעות' },
+              { id: 'youth17', label: 'נוער (16–17 / 75%)', monthly: 4832.89, hourly: 27.94, hotelHourly: 27.94, divisor: '173 שעות' },
+              { id: 'youth16', label: 'נוער (עד 16 / 70%)', monthly: 4510.70, hourly: 26.07, hotelHourly: 26.07, divisor: '173 שעות' }
+            ].map((tier) => (
+              <button
+                key={tier.id}
+                onClick={() => setAgeGroup(tier.id as 'adult' | 'youth18' | 'youth17' | 'youth16')}
+                className={`p-3 rounded-2xl border text-xs font-bold transition cursor-pointer ${
+                  ageGroup === tier.id
+                    ? 'bg-emerald-700 text-white border-emerald-700 shadow-xs'
+                    : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
+                }`}
+              >
+                {tier.label}
+              </button>
+            ))}
+          </div>
+
+          {(() => {
+            const tiers = {
+              adult: { monthly: 6443.85, hourly: 35.40, hotelHourly: 36.61, note: 'שבוע עבודה 42 שעות (בענף המלונאות: בסיס 176 שעות חודשיות — ערך שעה 36.61 ₪).' },
+              youth18: { monthly: 5348.40, hourly: 30.92, hotelHourly: 30.92, note: '83% משכר המינימום למבוגר לפי מחלק 173 שעות. איסור מוחלט על שעות נוספות ושבת.' },
+              youth17: { monthly: 4832.89, hourly: 27.94, hotelHourly: 27.94, note: '75% משכר המינימום למבוגר לפי מחלק 173 שעות. מקסימום 40 שעות בשבוע.' },
+              youth16: { monthly: 4510.70, hourly: 26.07, hotelHourly: 26.07, note: '70% משכר המינימום למבוגר לפי מחלק 173 שעות. איסור העסקה בשעות הלילה.' }
+            };
+            const cur = tiers[ageGroup];
+            return (
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="p-5 bg-emerald-50 dark:bg-emerald-950/40 rounded-3xl border border-emerald-300 dark:border-emerald-800 text-center">
+                    <span className="text-xs text-emerald-900 dark:text-emerald-300 block font-bold">שכר מינימום חודשי</span>
+                    <span className="text-2xl font-black text-emerald-950 dark:text-white font-mono mt-2 block">
+                      ₪{cur.monthly.toLocaleString('he-IL', { minimumFractionDigits: 2 })}
+                    </span>
+                  </div>
+
+                  <div className="p-5 bg-slate-50 dark:bg-slate-800/60 rounded-3xl border border-slate-200 dark:border-slate-700 text-center">
+                    <span className="text-xs text-slate-600 dark:text-slate-300 block font-bold">שכר מינימום שעתי (כללי)</span>
+                    <span className="text-2xl font-black text-slate-900 dark:text-white font-mono mt-2 block">
+                      ₪{cur.hourly.toFixed(2)} / שעה
+                    </span>
+                  </div>
+
+                  <div className="p-5 bg-brand-50 dark:bg-brand-950/50 rounded-3xl border border-brand-200 dark:border-brand-800 text-center">
+                    <span className="text-xs text-brand-900 dark:text-brand-300 block font-bold">
+                      {ageGroup === 'adult' ? 'שעתי בענף המלונאות (÷176)' : 'ערך שעה מדורג (÷173)'}
+                    </span>
+                    <span className="text-2xl font-black text-brand-950 dark:text-white font-mono mt-2 block">
+                      ₪{cur.hotelHourly.toFixed(2)} / שעה
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs text-slate-700 dark:text-slate-300">
+                  {cur.note}
+                </div>
+              </div>
+            );
+          })()}
         </div>
       )}
 

@@ -14,7 +14,7 @@ import {
   ArrowLeft,
   ListChecks
 } from 'lucide-react';
-import { answerLaborQuestion, AnswerResponse } from '../data/qaEngine';
+import { answerLaborQuestion, AnswerResponse, SuggestedAction } from '../data/qaEngine';
 import { FREQUENT_SCENARIOS, UserZone } from '../data/laborRightsData';
 
 interface Message {
@@ -27,12 +27,12 @@ interface Message {
 
 interface InteractiveChatProps {
   zone?: UserZone;
-  onNavigateTab?: (tab: 'categories' | 'calculators' | 'laws' | 'search') => void;
+  onNavigateAction?: (action: SuggestedAction) => void;
 }
 
 export const InteractiveChat: React.FC<InteractiveChatProps> = ({ 
   zone = 'employee',
-  onNavigateTab 
+  onNavigateAction 
 }) => {
   const getWelcomeText = (currentZone: UserZone) =>
     currentZone === 'employee'
@@ -254,10 +254,10 @@ export const InteractiveChat: React.FC<InteractiveChatProps> = ({
                       )}
 
                       {/* Internal Portal Action Button */}
-                      {msg.answerData.suggestedAction && onNavigateTab && (
+                      {msg.answerData.suggestedAction && onNavigateAction && (
                         <div className="pt-1">
                           <button
-                            onClick={() => onNavigateTab(msg.answerData!.suggestedAction!.tab)}
+                            onClick={() => onNavigateAction(msg.answerData!.suggestedAction!)}
                             className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs transition shadow-xs cursor-pointer group"
                           >
                             <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:translate-x-[-2px]" />
