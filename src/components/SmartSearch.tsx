@@ -74,6 +74,7 @@ export const SmartSearch: React.FC<SmartSearchProps> = ({ zone }) => {
         <div className="relative flex items-center">
           <input
             type="text"
+            maxLength={200}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
@@ -119,11 +120,11 @@ export const SmartSearch: React.FC<SmartSearchProps> = ({ zone }) => {
             onClick={() => setScopeFilter('eilat')}
             className={`flex items-center gap-1 px-3 py-1 rounded-xl text-xs font-black transition cursor-pointer ${
               scopeFilter === 'eilat'
-                ? 'bg-amber-500 text-slate-950 shadow-xs'
+                ? 'bg-amber-400 text-slate-950 shadow-xs'
                 : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
             }`}
           >
-            <Palmtree className="w-3 h-3 text-amber-600" />
+            <Palmtree className={`w-3 h-3 ${scopeFilter === 'eilat' ? 'text-slate-950' : 'text-amber-700 dark:text-amber-400'}`} />
             <span>אילת בלבד</span>
           </button>
 
@@ -170,7 +171,7 @@ export const SmartSearch: React.FC<SmartSearchProps> = ({ zone }) => {
         <div className="space-y-4">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 pb-2">
             <span>
-              תוצאות חיפוש {query ? `עבור "${query}"` : ''} {scopeFilter !== 'all' ? `[סינון: ${scopeFilter}]` : ''}:
+              תוצאות חיפוש {query ? `עבור "${query}"` : ''} {scopeFilter !== 'all' ? `[סינון: ${scopeFilter === 'eilat' ? 'אילת בלבד' : scopeFilter === 'nationwide' ? 'ענף המלונאות ארצי' : 'דיני עבודה כלליים'}]` : ''}:
             </span>
             <span className="font-bold text-slate-700 dark:text-slate-200">{searchResults.length} נושאים נמצאו</span>
           </div>

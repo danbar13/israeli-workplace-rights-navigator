@@ -1,7 +1,7 @@
 import React from 'react';
 import { 
   Scale, 
-  HelpCircle, 
+  MessageSquareText, 
   Calculator, 
   Search, 
   LayoutGrid, 
@@ -11,8 +11,7 @@ import {
   Moon,
   Sun,
   Palmtree,
-  Briefcase,
-  Users
+  Briefcase
 } from 'lucide-react';
 import { UserZone } from '../data/laborRightsData';
 
@@ -106,7 +105,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center gap-2 sm:gap-3 cursor-pointer group" onClick={() => setActiveTab('categories')}>
             <div className={`w-9 h-9 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-white shadow-md transition-transform duration-200 group-hover:scale-105 flex-shrink-0 ${
               zone === 'employee' 
-                ? 'bg-gradient-to-tr from-amber-600 via-amber-500 to-sky-500 shadow-amber-500/20' 
+                ? 'bg-gradient-to-tr from-amber-800 via-amber-700 to-sky-700 shadow-amber-900/20' 
                 : 'bg-gradient-to-tr from-brand-700 via-brand-600 to-sky-500 shadow-brand-500/20'
             }`}>
               {zone === 'employee' ? <Palmtree className="w-5 h-5 sm:w-6 sm:h-6" /> : <Scale className="w-5 h-5 sm:w-6 sm:h-6" />}
@@ -129,62 +128,63 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Navigation Links (Desktop) */}
           <nav className="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-1.5 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
             <button
-              onClick={() => setActiveTab('categories')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 ${
-                activeTab === 'categories'
-                  ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
-              }`}
-            >
-              <LayoutGrid className="w-4 h-4 text-brand-500" />
-              <span>{zone === 'employee' ? 'מדריך הזכויות' : 'מאגר הזכויות וההסכמים'}</span>
-            </button>
-
-            <button
               onClick={() => setActiveTab('chat')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 ${
+              title="שאל כל שאלה במלל חופשי וקבל תשובה מיידית"
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                 activeTab === 'chat'
                   ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
               }`}
             >
-              <HelpCircle className="w-4 h-4 text-indigo-500" />
-              <span>יועץ תרחישים</span>
+              <MessageSquareText className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <span>שאל שאלה חופשית</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('categories')}
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                activeTab === 'categories'
+                  ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
+              }`}
+            >
+              <LayoutGrid className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+              <span>{zone === 'employee' ? 'מדריך הזכויות' : 'מאגר הזכויות וההסכמים'}</span>
             </button>
 
             <button
               onClick={() => setActiveTab('calculators')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                 activeTab === 'calculators'
                   ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
               }`}
             >
-              <Calculator className="w-4 h-4 text-emerald-500" />
+              <Calculator className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>מחשבוני שכר ומלונאות</span>
             </button>
 
             <button
               onClick={() => setActiveTab('search')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                 activeTab === 'search'
                   ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
               }`}
             >
-              <Search className="w-4 h-4 text-amber-500" />
+              <Search className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               <span>חיפוש וסינון</span>
             </button>
 
             <button
               onClick={() => setActiveTab('laws')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                 activeTab === 'laws'
                   ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
               }`}
             >
-              <BookOpen className="w-4 h-4 text-rose-500" />
+              <BookOpen className="w-4 h-4 text-rose-600 dark:text-rose-400" />
               <span>הסכם ענפי וחוקים</span>
             </button>
           </nav>
@@ -238,51 +238,51 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Mobile secondary tab bar */}
         <div className="flex lg:hidden overflow-x-auto py-2.5 border-t border-slate-100 dark:border-slate-800 gap-1.5 scrollbar-none">
           <button
+            onClick={() => setActiveTab('chat')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+              activeTab === 'chat' 
+                ? 'bg-brand-600 text-white shadow-xs' 
+                : 'text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800'
+            }`}
+          >
+            שאל שאלה חופשית
+          </button>
+          <button
             onClick={() => setActiveTab('categories')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
               activeTab === 'categories' 
                 ? 'bg-brand-600 text-white shadow-xs' 
-                : 'text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800'
+                : 'text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800'
             }`}
           >
             מאגר זכויות
           </button>
           <button
-            onClick={() => setActiveTab('chat')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${
-              activeTab === 'chat' 
-                ? 'bg-brand-600 text-white shadow-xs' 
-                : 'text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800'
-            }`}
-          >
-            יועץ שאלות
-          </button>
-          <button
             onClick={() => setActiveTab('calculators')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
               activeTab === 'calculators' 
                 ? 'bg-brand-600 text-white shadow-xs' 
-                : 'text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800'
+                : 'text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800'
             }`}
           >
             מחשבונים
           </button>
           <button
             onClick={() => setActiveTab('search')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
               activeTab === 'search' 
                 ? 'bg-brand-600 text-white shadow-xs' 
-                : 'text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800'
+                : 'text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800'
             }`}
           >
             חיפוש
           </button>
           <button
             onClick={() => setActiveTab('laws')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
               activeTab === 'laws' 
                 ? 'bg-brand-600 text-white shadow-xs' 
-                : 'text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800'
+                : 'text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800'
             }`}
           >
             הסכמים וחוקים

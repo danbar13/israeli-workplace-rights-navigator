@@ -29,18 +29,18 @@ export const LawsSummary: React.FC = () => {
       kolZchutUrl: 'https://www.kolzchut.org.il/he/זכותון_עובדים_בענף_המלונאות'
     },
     {
-      name: 'נספח אילת להסכם הקיבוצי בענף המלונאות',
+      name: 'נספח אילת ועדכון תוספת אילת (383.09 ₪)',
       hebrewYear: 'עדכון אוגוסט 2025 / 2026',
-      main: 'תוספת אילת (383.09 ₪ לחודש), ביטול תנאי תעודת זהות בפסיקה (דב"ע נד/3-111), מענקי התמדה ועונתיות, ומגורי עובדים.',
-      lawUrl: 'https://malam-payroll.com/wp-content/uploads/2025/09/heskem050623.pdf',
-      lawUrlLabel: 'נוסח עדכון אילת (PDF)',
+      main: 'תוספת אילת (383.09 ₪ לחודש), תוספת ים המלח (236.20 ₪), שווי ארוחות מעודכן וביטול תנאי תעודת זהות בפסיקה.',
+      lawUrl: 'https://www.malam-payroll.com/%D7%A2%D7%93%D7%9B%D7%95%D7%A0%D7%99-%D7%A9%D7%9B%D7%A8-%D7%91%D7%A2%D7%A0%D7%A3-%D7%94%D7%9E%D7%9C%D7%95%D7%A0%D7%90%D7%95%D7%AA/',
+      lawUrlLabel: 'חוזר עדכון אילת (מלם שכר)',
       kolZchutUrl: 'https://www.kolzchut.org.il/he/זכותון_עובדים_בענף_המלונאות'
     },
     {
       name: 'סעיף 11 לפקודת מס הכנסה (הטבת מס אילת)',
       hebrewYear: 'חוק אזור סחר חופשי באילת, התשמ"ה-1985',
       main: 'זיכוי של 10% ממס הכנסה על יגיעה אישית לתושבי אילת מעל 12 חודשים, תקרה עד כ-268,200 ₪ הכנסה (עד 2,235 ₪ לחודש).',
-      lawUrl: 'https://www.nevo.co.il/law_html/law01/009_001.htm',
+      lawUrl: 'https://www.nevo.co.il/law_html/law00/74320.htm',
       lawUrlLabel: 'חוק אזור סחר חופשי (נבו)',
       kolZchutUrl: 'https://www.kolzchut.org.il/he/זיכוי_ממס_הכנסה_לתושבים_בפריפריה'
     },
@@ -132,16 +132,16 @@ export const LawsSummary: React.FC = () => {
       name: 'צו הרחבה לפנסיה חובה', 
       hebrewYear: 'תשס"ח-2008', 
       main: 'הפרשות חובה: 6% עובד, 6.5% מעסיק תגמולים, 6% פיצויים מינימום, וזיכוי מס 35% בסעיף 45א.',
-      lawUrl: 'https://www.nevo.co.il/law_html/law01/p214_001.htm',
-      lawUrlLabel: 'נוסח הצו (נבו)',
+      lawUrl: 'https://www.hilan.co.il/%D7%9E%D7%A8%D7%9B%D7%96-%D7%99%D7%93%D7%A2/%D7%97%D7%A7%D7%99%D7%A7%D7%94/%D7%A6%D7%95%D7%95%D7%99-%D7%94%D7%A8%D7%97%D7%91%D7%94/%D7%A6%D7%95-%D7%94%D7%A8%D7%97%D7%91%D7%94-%D7%91%D7%99%D7%98%D7%95%D7%97-%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99-%D7%9E%D7%A7%D7%99%D7%A3-%D7%91%D7%9E%D7%A9%D7%A7/%D7%A6%D7%95-%D7%94%D7%A8%D7%97%D7%91%D7%94-%D7%A0%D7%95%D7%A1%D7%97-%D7%9E%D7%A9%D7%95%D7%9C%D7%91-%D7%9C%D7%A4%D7%A0%D7%A1%D7%99%D7%94-%D7%97%D7%95%D7%91%D7%94-%D7%91%D7%AA%D7%95%D7%A7%D7%A3-%D7%9E-27-%D7%91%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2011/',
+      lawUrlLabel: 'נוסח הצו (חילן)',
       kolZchutUrl: 'https://www.kolzchut.org.il/he/צו_הרחבה_לביטוח_פנסיוני_מקיף_במשק'
     },
     { 
       name: 'צו הרחבה דמי הבראה', 
       hebrewYear: 'מעודכן 2026', 
       main: '5-10 ימים לפי ותק; תעריף מעודכן 451.50 ₪ בפרטי (השלמת 33.50 ₪ לשנה זו) ו-511.60 ₪ בציבורי.',
-      lawUrl: 'https://www.nevo.co.il/law_html/law00/71871.htm',
-      lawUrlLabel: 'נוסח הצו (נבו)',
+      lawUrl: 'https://www.hilan.co.il/%D7%9E%D7%A8%D7%9B%D7%96-%D7%99%D7%93%D7%A2/%D7%97%D7%A7%D7%99%D7%A7%D7%94/%D7%A6%D7%95%D7%95%D7%99-%D7%94%D7%A8%D7%97%D7%91%D7%94/%D7%A6%D7%95-%D7%94%D7%A8%D7%97%D7%91%D7%94-%D7%91%D7%93%D7%91%D7%A8-%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA-%D7%94%D7%9E%D7%A2%D7%91%D7%99%D7%93-%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA-%D7%94%D7%91%D7%A8%D7%90%D7%94-%D7%95%D7%A0%D7%95%D7%A4%D7%A9/',
+      lawUrlLabel: 'נוסח הצו (חילן)',
       kolZchutUrl: 'https://www.kolzchut.org.il/he/דמי_הבראה'
     }
   ];

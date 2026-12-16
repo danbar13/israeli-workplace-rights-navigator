@@ -30,22 +30,22 @@ import {
   AccessibilityMenu 
 } from './components/AccessibilityMenu';
 import { 
-  Scale, 
-  HelpCircle, 
+  PrivacyPolicyModal 
+} from './components/PrivacyPolicyModal';
+import { 
+  AccessibilityStatementModal 
+} from './components/AccessibilityStatementModal';
+import { 
+  MessageSquareText, 
   Calculator, 
   Search, 
-  Sparkles, 
-  ShieldCheck, 
   ArrowLeft,
   Coins,
-  Sun,
   Clock,
-  Briefcase,
   Palmtree,
   Split,
   Moon,
-  PiggyBank,
-  CheckCircle2
+  PiggyBank
 } from 'lucide-react';
 import { UserZone } from './data/laborRightsData';
 
@@ -70,6 +70,8 @@ export function App() {
   });
 
   const [isDisclaimerOpen, setIsDisclaimerOpen] = useState<boolean>(false);
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState<boolean>(false);
+  const [isAccessibilityStatementOpen, setIsAccessibilityStatementOpen] = useState<boolean>(false);
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
       const savedTheme = localStorage.getItem('labor_rights_theme');
@@ -92,13 +94,15 @@ export function App() {
 
   // Apply Dark Mode class to <html>
   useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('labor_rights_theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('labor_rights_theme', 'light');
-    }
+    try {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('labor_rights_theme', 'dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('labor_rights_theme', 'light');
+      }
+    } catch {}
   }, [isDark]);
 
   const toggleDarkMode = () => {
@@ -106,24 +110,36 @@ export function App() {
   };
 
   const [hasAcknowledgedDisclaimer, setHasAcknowledgedDisclaimer] = useState<boolean>(() => {
-    return localStorage.getItem('labor_rights_disclaimer_ack') === 'true';
+    try {
+      return localStorage.getItem('labor_rights_disclaimer_ack') === 'true';
+    } catch {
+      return false;
+    }
   });
 
   useEffect(() => {
-    const hasAcknowledged = localStorage.getItem('labor_rights_disclaimer_ack');
-    if (!hasAcknowledged) {
+    try {
+      const hasAcknowledged = localStorage.getItem('labor_rights_disclaimer_ack');
+      if (!hasAcknowledged) {
+        setIsDisclaimerOpen(true);
+      }
+    } catch {
       setIsDisclaimerOpen(true);
     }
   }, []);
 
   const handleAcknowledgeDisclaimer = () => {
-    localStorage.setItem('labor_rights_disclaimer_ack', 'true');
+    try {
+      localStorage.setItem('labor_rights_disclaimer_ack', 'true');
+    } catch {}
     setHasAcknowledgedDisclaimer(true);
     setIsDisclaimerOpen(false);
   };
 
   const handleDismissBanner = () => {
-    localStorage.setItem('labor_rights_disclaimer_ack', 'true');
+    try {
+      localStorage.setItem('labor_rights_disclaimer_ack', 'true');
+    } catch {}
     setHasAcknowledgedDisclaimer(true);
   };
 
@@ -167,13 +183,17 @@ export function App() {
             {/* Dynamic Hero Banner by Active Zone */}
             <div className={`relative overflow-hidden rounded-2xl sm:rounded-3xl p-4 sm:p-10 shadow-xl border text-white transition-colors duration-300 ${
               zone === 'employee'
-                ? 'bg-gradient-to-l from-amber-700 via-amber-600 to-sky-700 border-amber-500/30 dark:border-amber-900/60'
+                ? 'bg-gradient-to-l from-amber-950 via-slate-900 to-sky-950 border-amber-500/40 dark:border-amber-800/60'
                 : 'bg-gradient-to-l from-slate-950 via-brand-900 to-brand-800 border-brand-700/40 dark:border-slate-800'
             }`}>
               <div className="relative z-10 max-w-3xl space-y-3 sm:space-y-4">
                 
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 dark:bg-white/10 backdrop-blur-md border border-white/20 text-xs font-bold text-white">
-                  <Palmtree className="w-3.5 h-3.5 text-amber-300 animate-pulse shrink-0" />
+                <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black border ${
+                  zone === 'employee'
+                    ? 'bg-amber-400 text-slate-950 border-amber-300'
+                    : 'bg-white/15 backdrop-blur-md border-white/25 text-white'
+                }`}>
+                  <Palmtree className={`w-3.5 h-3.5 shrink-0 ${zone === 'employee' ? 'text-slate-950' : 'text-amber-300'}`} />
                   <span className="leading-tight">
                     {zone === 'employee' 
                       ? 'פורטל זכויות עובדי המלונאות — מהדורת אילת 2026' 
@@ -181,7 +201,7 @@ export function App() {
                   </span>
                 </div>
 
-                <h2 className="text-xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+                <h2 className="text-xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight text-white">
                   {zone === 'employee' ? (
                     <>כל הזכויות של עובדי המלונות ואילת — פשוט, ישיר ובלי התחמקויות</>
                   ) : (
@@ -189,7 +209,7 @@ export function App() {
                   )}
                 </h2>
 
-                <p className="text-white/90 dark:text-slate-200 text-xs sm:text-base leading-relaxed max-w-2xl font-medium">
+                <p className="text-slate-100 text-xs sm:text-base leading-relaxed max-w-2xl font-medium">
                   {zone === 'employee' ? (
                     <>
                       בדיקה קלה ומהירה: תוספת אילת (383.09 ₪ לחודש ללא תלות בתעודת זהות!), זיכוי מס 10% לתושבי העיר, 8 שעות שכר על 7 שעות בפיצול משמרות, שבתות וחגים (עד 200%), ותקרות ניכוי חוקיות על דיור ואוכל.
@@ -204,20 +224,20 @@ export function App() {
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 pt-1 sm:pt-2">
                   <button
                     onClick={() => handleSetActiveTab('chat')}
-                    className="w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 sm:py-3 bg-white text-slate-900 hover:bg-slate-100 rounded-xl sm:rounded-2xl font-black text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 transform active:scale-95 cursor-pointer"
+                    className={`w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-black text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 transform active:scale-95 cursor-pointer ${
+                      zone === 'employee'
+                        ? 'bg-amber-400 hover:bg-amber-300 text-slate-950'
+                        : 'bg-white text-slate-900 hover:bg-slate-100'
+                    }`}
                   >
-                    <HelpCircle className="w-4 h-4 text-brand-600 shrink-0" />
-                    <span>שאל את יועץ התרחישים</span>
+                    <MessageSquareText className={`w-4 h-4 shrink-0 ${zone === 'employee' ? 'text-slate-950' : 'text-brand-700'}`} />
+                    <span>שאל כל שאלה במלל חופשי</span>
                     <ArrowLeft className="w-4 h-4 shrink-0" />
                   </button>
 
                   <button
                     onClick={() => handleSetActiveTab('calculators')}
-                    className={`w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 sm:py-3 text-white border rounded-xl sm:rounded-2xl font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-xs cursor-pointer ${
-                      zone === 'employee'
-                        ? 'bg-amber-800/80 hover:bg-amber-800 border-amber-300/40'
-                        : 'bg-brand-600/80 hover:bg-brand-600 border-brand-400/50'
-                    }`}
+                    className="w-full sm:w-auto justify-center px-4 sm:px-5 py-2.5 sm:py-3 bg-slate-800/90 hover:bg-slate-700 text-white border border-white/25 rounded-xl sm:rounded-2xl font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-xs cursor-pointer"
                   >
                     <Calculator className="w-4 h-4 shrink-0" />
                     <span>מחשבוני פיצול משמרות ושכר</span>
@@ -225,7 +245,7 @@ export function App() {
 
                   <button
                     onClick={() => handleSetActiveTab('search')}
-                    className="w-full sm:w-auto justify-center px-3.5 sm:px-4 py-2.5 sm:py-3 bg-white/15 hover:bg-white/25 text-white rounded-xl sm:rounded-2xl font-semibold text-xs sm:text-sm transition flex items-center gap-2 border border-white/20 cursor-pointer"
+                    className="w-full sm:w-auto justify-center px-3.5 sm:px-4 py-2.5 sm:py-3 bg-white/15 hover:bg-white/25 text-white rounded-xl sm:rounded-2xl font-semibold text-xs sm:text-sm transition flex items-center gap-2 border border-white/25 cursor-pointer"
                   >
                     <Search className="w-4 h-4 shrink-0" />
                     <span>חיפוש מהיר</span>
@@ -234,8 +254,8 @@ export function App() {
               </div>
 
               {/* Decorative background glow */}
-              <div className="absolute left-[-60px] bottom-[-60px] w-96 h-96 rounded-full bg-amber-400/20 blur-3xl pointer-events-none" />
-              <div className="absolute right-[-30px] top-[-30px] w-80 h-80 rounded-full bg-sky-400/20 blur-2xl pointer-events-none" />
+              <div className="absolute left-[-60px] bottom-[-60px] w-96 h-96 rounded-full bg-amber-500/15 blur-3xl pointer-events-none" />
+              <div className="absolute right-[-30px] top-[-30px] w-80 h-80 rounded-full bg-sky-500/15 blur-2xl pointer-events-none" />
             </div>
 
             {/* Quick Stats Badges Bar - Zone Aware */}
@@ -344,16 +364,36 @@ export function App() {
       </main>
 
       {/* Footer */}
-      <Footer onOpenDisclaimer={() => setIsDisclaimerOpen(true)} />
+      <Footer
+        onOpenDisclaimer={() => setIsDisclaimerOpen(true)}
+        onOpenPrivacy={() => setIsPrivacyOpen(true)}
+        onOpenAccessibility={() => setIsAccessibilityStatementOpen(true)}
+      />
 
       {/* Full Israeli Standard Accessibility Widget */}
-      <AccessibilityMenu isDark={isDark} onToggleDarkMode={toggleDarkMode} />
+      <AccessibilityMenu
+        isDark={isDark}
+        onToggleDarkMode={toggleDarkMode}
+        onOpenStatement={() => setIsAccessibilityStatementOpen(true)}
+      />
 
       {/* First-Load & On-Demand Legal Disclaimer Modal */}
       <DisclaimerModal
         isOpen={isDisclaimerOpen}
         onClose={() => setIsDisclaimerOpen(false)}
         onAcknowledge={handleAcknowledgeDisclaimer}
+      />
+
+      {/* Privacy Policy Modal */}
+      <PrivacyPolicyModal
+        isOpen={isPrivacyOpen}
+        onClose={() => setIsPrivacyOpen(false)}
+      />
+
+      {/* Accessibility Statement Modal */}
+      <AccessibilityStatementModal
+        isOpen={isAccessibilityStatementOpen}
+        onClose={() => setIsAccessibilityStatementOpen(false)}
       />
     </div>
   );

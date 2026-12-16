@@ -24,7 +24,7 @@ function hasHebrewWord(text: string, words: string[]): boolean {
 }
 
 export function answerLaborQuestion(query: string, zone: UserZone = 'employee'): AnswerResponse {
-  const normalized = query.trim().toLowerCase();
+  const normalized = query.trim().slice(0, 500).toLowerCase();
 
     // =========================================================================
   // TIER 0: HIGH-PRECISION SITUATIONAL INTENTS & SPECIALIZED DILEMMAS

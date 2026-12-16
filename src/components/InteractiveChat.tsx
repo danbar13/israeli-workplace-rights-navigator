@@ -34,16 +34,28 @@ export const InteractiveChat: React.FC<InteractiveChatProps> = ({
   zone = 'employee',
   onNavigateTab 
 }) => {
+  const getWelcomeText = (currentZone: UserZone) =>
+    currentZone === 'employee'
+      ? 'שלום! כאן אפשר לשאול כל שאלה במלל חופשי ובמילים שלך על זכויות עובדי המלונאות ואילת (לדוגמה: "כמה זה תוספת אילת?", "איך מחשבים פיצול משמרות במלון?", "כמה מותר להוריד לי על חדר?", "איך משלמים על שעות נוספות בשבת?", "פוטרתי אחרי 10 חודשים"). אענה לך ישירות כאן עם כל מה שמגיע לך!'
+      : 'שלום! כאן אפשר להזין כל שאלה במלל חופשי בנושאי משאבי אנוש, חשבות שכר, ההסכם הקיבוצי במלונאות ונספח אילת (למשל: "הוראות סעיף 20 ופיצול משמרות בענף המלונאות", "פעימות שכר ותוספת אילת 2025-2026", "תקרות ניכוי דיור וסעיף 25 לחוק הגנת השכר", "שעות נוספות בשבת - הלכת כהן"). המערכת תספק ניתוח מדויק עם אסמכתאות.';
+
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'welcome',
       sender: 'bot',
-      text: zone === 'employee'
-        ? 'שלום! אני יועץ הזכויות לעובדי המלונאות ואילת. שאל אותי כל שאלה בשפה חופשית ופשוטה (לדוגמה: "כמה זה תוספת אילת?", "איך מחשבים פיצול משמרות במלון?", "כמה מותר להוריד לי על חדר?", "איך משלמים על שעות נוספות בשבת?", "פוטרתי אחרי 10 חודשים"). אענה לך ישירות כאן עם כל מה שמגיע לך!'
-        : 'שלום! מערכת ייעוץ משפטי, חשבותי והסכמי עבודה לענף המלונאות, נספח אילת ודיני עבודה. הזן שאילתה משפטית, סעיף חוק או תרחיש שכר (למשל: "הוראות סעיף 20 ופיצול משמרות בענף המלונאות", "פעימות שכר ותוספת אילת 2025-2026", "תקרות ניכוי דיור וסעיף 25 לחוק הגנת השכר", "שעות נוספות בשבת - הלכת כהן"). המערכת תספק ניתוח מדויק עם אסמכתאות.',
+      text: getWelcomeText(zone),
       timestamp: 'עכשיו'
     }
   ]);
+
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length === 1 && prev[0].id === 'welcome') {
+        return [{ ...prev[0], text: getWelcomeText(zone) }];
+      }
+      return prev;
+    });
+  }, [zone]);
   const [inputText, setInputText] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const chatContainerRef = useRef<HTMLDivElement>(null);
@@ -114,14 +126,14 @@ export const InteractiveChat: React.FC<InteractiveChatProps> = ({
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-base sm:text-xl font-black text-slate-900 dark:text-white">
-                יועץ תרחישים ושאלות בזכויות עבודה
+                שאל כל שאלה במלל חופשי וקבל תשובה
               </h2>
               <span className="px-2.5 py-0.5 bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 text-[10px] sm:text-[11px] rounded-full font-bold border border-emerald-200 dark:border-emerald-800/40 whitespace-nowrap">
-                מענה ישיר ומלא
+                מענה מיידי בשפה חופשית
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              יועץ מומחה לזכויות עבודה והסכמים קיבוציים במלונאות ואילת. כל התשובות ניתנות ישירות מתוך מאגר הנתונים והחוקים של הפורטל.
+            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+              כתבו כל שאלה או מקרה מהעבודה במילים שלכם וקבלו תשובה מפורטת המבוססת על ההסכם הקיבוצי, נספח אילת ודיני העבודה.
             </p>
           </div>
         </div>
@@ -328,6 +340,7 @@ export const InteractiveChat: React.FC<InteractiveChatProps> = ({
       >
         <input
           type="text"
+          maxLength={500}
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           placeholder="תאר את המקרה שלך או שאל שאלה (לדוגמה: כמה תוספת אילת מגיעה לי, פוטרתי אחרי שנה, כמה מותר לנכות על דירה)..."

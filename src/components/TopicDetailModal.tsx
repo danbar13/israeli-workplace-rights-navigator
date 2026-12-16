@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   X, 
   ExternalLink, 
@@ -23,16 +23,38 @@ interface TopicDetailModalProps {
 export const TopicDetailModal: React.FC<TopicDetailModalProps> = ({ topic, onClose, zone: initialZone }) => {
   const [modalZone, setModalZone] = useState<UserZone>(initialZone);
 
+  useEffect(() => {
+    setModalZone(initialZone);
+  }, [initialZone, topic]);
+
+  useEffect(() => {
+    if (!topic) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [topic, onClose]);
+
   if (!topic) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-xs animate-fadeIn" dir="rtl">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl shadow-2xl max-w-3xl w-full border border-slate-200 dark:border-slate-800 overflow-hidden text-right flex flex-col max-h-[92vh] transition-colors">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-xs animate-fadeIn"
+      dir="rtl"
+      role="dialog"
+      aria-modal="true"
+      onClick={onClose}
+    >
+      <div
+        className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl shadow-2xl max-w-3xl w-full border border-slate-200 dark:border-slate-800 overflow-hidden text-right flex flex-col max-h-[92vh] transition-colors"
+        onClick={(e) => e.stopPropagation()}
+      >
         
         {/* Header */}
         <div className={`p-4 sm:p-6 relative text-white transition-colors duration-300 ${
           modalZone === 'employee'
-            ? 'bg-gradient-to-l from-amber-700 via-amber-800 to-slate-900'
+            ? 'bg-gradient-to-l from-amber-950 via-amber-900 to-slate-900'
             : 'bg-gradient-to-l from-brand-800 via-slate-900 to-brand-950'
         }`}>
           <button
@@ -45,26 +67,26 @@ export const TopicDetailModal: React.FC<TopicDetailModalProps> = ({ topic, onClo
 
           <div className="flex items-center gap-2 mb-2.5 flex-wrap">
             {topic.scope === 'eilat' && (
-              <span className="px-3 py-1 bg-amber-500/90 text-slate-950 rounded-full text-xs font-black flex items-center gap-1 shadow-xs">
+              <span className="px-3 py-1 bg-amber-400 text-slate-950 rounded-full text-xs font-black flex items-center gap-1 shadow-xs">
                 <Palmtree className="w-3.5 h-3.5" />
                 נספח אילת
               </span>
             )}
             {topic.scope === 'nationwide' && (
-              <span className="px-3 py-1 bg-sky-500/90 text-white rounded-full text-xs font-bold shadow-xs">
+              <span className="px-3 py-1 bg-sky-700 text-white rounded-full text-xs font-bold shadow-xs">
                 ענף המלונאות ארצי
               </span>
             )}
             {topic.scope === 'general' && (
-              <span className="px-3 py-1 bg-slate-600/80 text-white rounded-full text-xs font-bold shadow-xs">
+              <span className="px-3 py-1 bg-slate-700 text-white rounded-full text-xs font-bold shadow-xs">
                 דיני עבודה כלליים
               </span>
             )}
-            <span className="px-3 py-1 bg-white/15 border border-white/20 text-white rounded-full text-xs font-semibold">
+            <span className="px-3 py-1 bg-white/15 border border-white/25 text-white rounded-full text-xs font-semibold">
               {topic.lawName} ({topic.lawYear})
             </span>
             {topic.updates2026 && (
-              <span className="px-3 py-1 bg-emerald-500/90 text-white rounded-full text-xs font-bold flex items-center gap-1 shadow-xs">
+              <span className="px-3 py-1 bg-emerald-700 text-white rounded-full text-xs font-bold flex items-center gap-1 shadow-xs">
                 <Sparkles className="w-3.5 h-3.5" />
                 מעודכן 2026
               </span>
@@ -273,8 +295,12 @@ export const TopicDetailModal: React.FC<TopicDetailModalProps> = ({ topic, onClo
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>
-                  {topic.lawRefUrl.endsWith('.pdf') || topic.lawRefUrl.includes('heskem')
+                  {topic.lawRefUrl.endsWith('.pdf')
                     ? 'נוסח ההסכם המלא (PDF)'
+                    : topic.lawRefUrl.includes('malam-payroll.com')
+                    ? 'חוזר עדכון שכר (מלם שכר)'
+                    : topic.lawRefUrl.includes('hilan.co.il')
+                    ? 'נוסח הצו (חילן)'
                     : topic.lawRefUrl.includes('nevo.co.il')
                     ? 'נוסח החוק (נבו)'
                     : topic.lawRefUrl.includes('workagreements')

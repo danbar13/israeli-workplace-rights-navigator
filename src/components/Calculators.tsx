@@ -84,13 +84,13 @@ export const Calculators: React.FC<CalculatorsProps> = ({ zone = 'employee' }) =
 
   // 1. Split Shifts Calculations
   const splitActualHours = splitMorningHours + splitEveningHours;
-  // Rule: 7 actual hours = 8 hours pay. If work <= 7 hours, pay = actual + (8 - 7) = actual + 1 (capped at 8).
-  // If > 7 hours, hours up to 7 pay 8 hours. Hours beyond 7 are overtime.
+  // Rule: 7 actual hours = 8 hours pay. Below 7 actual hours, pay is proportional (actual * 8/7).
+  // Beyond 7 actual hours, base 7 hours pay 8 hours + overtime at 125% (first 2h) and 150% (beyond).
   const splitOvertimeHours = Math.max(0, splitActualHours - 7);
-  const splitRegularPaidHours = Math.min(splitActualHours, 7) + (splitActualHours >= 7 ? 1 : (splitActualHours / 7));
+  const splitRegularPaidHours = splitActualHours >= 7 ? 8 : Number(((splitActualHours * 8) / 7).toFixed(2));
   const splitOvertime125 = Math.min(splitOvertimeHours, 2);
   const splitOvertime150 = Math.max(0, splitOvertimeHours - 2);
-  const splitDailyPay = (8 * splitHourlyRate) + 
+  const splitDailyPay = (splitRegularPaidHours * splitHourlyRate) + 
     (splitOvertime125 * splitHourlyRate * 1.25) + 
     (splitOvertime150 * splitHourlyRate * 1.5);
   const isSplitBreakExceeded = splitBreakHours > 3;
@@ -192,7 +192,7 @@ export const Calculators: React.FC<CalculatorsProps> = ({ zone = 'employee' }) =
               : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
           }`}
         >
-          <Split className="w-4 h-4 text-indigo-400" />
+          <Split className={`w-4 h-4 ${activeTab === 'split' ? 'text-white' : 'text-indigo-600 dark:text-indigo-400'}`} />
           <span>פיצול משמרות (7=8)</span>
         </button>
 
@@ -204,7 +204,7 @@ export const Calculators: React.FC<CalculatorsProps> = ({ zone = 'employee' }) =
               : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
           }`}
         >
-          <Moon className="w-4 h-4 text-purple-400" />
+          <Moon className={`w-4 h-4 ${activeTab === 'weekend' ? 'text-white' : 'text-purple-600 dark:text-purple-400'}`} />
           <span>שבת, חג ולילה (150%-200%)</span>
         </button>
 
@@ -212,11 +212,11 @@ export const Calculators: React.FC<CalculatorsProps> = ({ zone = 'employee' }) =
           onClick={() => setActiveTab('eilat_tax')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition cursor-pointer ${
             activeTab === 'eilat_tax'
-              ? 'bg-amber-500 text-slate-950 shadow-xs'
+              ? 'bg-amber-400 text-slate-950 shadow-xs'
               : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
           }`}
         >
-          <Palmtree className="w-4 h-4 text-amber-600" />
+          <Palmtree className={`w-4 h-4 ${activeTab === 'eilat_tax' ? 'text-slate-950' : 'text-amber-700 dark:text-amber-400'}`} />
           <span>הטבות מס ותוספת אילת</span>
         </button>
 
@@ -224,11 +224,11 @@ export const Calculators: React.FC<CalculatorsProps> = ({ zone = 'employee' }) =
           onClick={() => setActiveTab('housing')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
             activeTab === 'housing'
-              ? 'bg-emerald-600 text-white shadow-xs'
+              ? 'bg-emerald-700 text-white shadow-xs'
               : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
           }`}
         >
-          <Home className="w-4 h-4 text-emerald-400" />
+          <Home className={`w-4 h-4 ${activeTab === 'housing' ? 'text-white' : 'text-emerald-700 dark:text-emerald-400'}`} />
           <span>ניכויי מגורים וכלכלה</span>
         </button>
 
@@ -240,7 +240,7 @@ export const Calculators: React.FC<CalculatorsProps> = ({ zone = 'employee' }) =
               : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
           }`}
         >
-          <PiggyBank className="w-4 h-4 text-sky-400" />
+          <PiggyBank className={`w-4 h-4 ${activeTab === 'hotel_pension' ? 'text-white' : 'text-sky-600 dark:text-sky-400'}`} />
           <span>פנסיה והשתלמות מלונות</span>
         </button>
 
@@ -389,7 +389,7 @@ export const Calculators: React.FC<CalculatorsProps> = ({ zone = 'employee' }) =
 
               <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-700 text-center">
                 <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-bold">שעות בסיס לתשלום</span>
-                <span className="text-xl font-black text-indigo-600 dark:text-indigo-400 font-mono">8.0 שעות</span>
+                <span className="text-xl font-black text-indigo-600 dark:text-indigo-400 font-mono">{splitRegularPaidHours} שעות</span>
                 <span className="text-[9px] text-indigo-700 dark:text-indigo-300 block font-bold">(תגמול פיצול ענפי)</span>
               </div>
 
@@ -504,6 +504,17 @@ export const Calculators: React.FC<CalculatorsProps> = ({ zone = 'employee' }) =
               <span className="text-2xl font-black text-purple-950 dark:text-white font-mono">{formatNIS(weekendTotalPay)}</span>
             </div>
           </div>
+
+          {(isHoliday || isNightShift) && (
+            <div className="p-3.5 bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800/60 rounded-2xl text-xs text-purple-950 dark:text-purple-200 space-y-1">
+              {isHoliday && (
+                <p>✓ <strong>עבודה ביום חג רשמי:</strong> בנוסף לגמול 150%+, מגיע יום מנוחה חלופי או תשלום דמי חג (100% נוספים) לפי זכאות העובד וסידור העבודה.</p>
+              )}
+              {isNightShift && (
+                <p>✓ <strong>משמרת לילה:</strong> כלל השעה הנוספת במשמרת לילה (7 שעות = 8) חושב כתוספת שעה בסיסית אחת ({formatNIS(weekendBaseRate)}).</p>
+              )}
+            </div>
+          )}
         </div>
       )}
 

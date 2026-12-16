@@ -24,3 +24,14 @@ dist-ssr
 *.sw?
 .vercel
 .playwright-mcp
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+.secrets

@@ -88,20 +88,23 @@ export const CategoriesGrid: React.FC<CategoriesGridProps> = ({ zone }) => {
     scrollToResults();
   };
 
-  // Icon mapping
-  const renderCategoryIcon = (iconName: string) => {
-    const props = { className: "w-5 h-5 text-brand-600 dark:text-brand-400" };
+  // Icon mapping (high contrast when selected)
+  const renderCategoryIcon = (iconName: string, isSelected = false, isEilatSelected = false) => {
+    const colorClass = isSelected
+      ? (isEilatSelected ? 'text-slate-950' : 'text-white')
+      : null;
+    const props = { className: `w-5 h-5 ${colorClass || 'text-brand-600 dark:text-brand-400'}` };
     switch (iconName) {
-      case 'Palmtree': return <Palmtree className="w-5 h-5 text-amber-600 dark:text-amber-400" />;
-      case 'Split': return <Split className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />;
-      case 'Moon': return <Moon className="w-5 h-5 text-purple-600 dark:text-purple-400" />;
-      case 'Home': return <Home className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />;
+      case 'Palmtree': return <Palmtree className={`w-5 h-5 ${colorClass || 'text-amber-700 dark:text-amber-400'}`} />;
+      case 'Split': return <Split className={`w-5 h-5 ${colorClass || 'text-indigo-600 dark:text-indigo-400'}`} />;
+      case 'Moon': return <Moon className={`w-5 h-5 ${colorClass || 'text-purple-600 dark:text-purple-400'}`} />;
+      case 'Home': return <Home className={`w-5 h-5 ${colorClass || 'text-emerald-600 dark:text-emerald-400'}`} />;
       case 'PiggyBank': return <PiggyBank {...props} />;
       case 'Briefcase': return <Briefcase {...props} />;
-      case 'Sun': return <Sun className="w-5 h-5 text-amber-500" />;
+      case 'Sun': return <Sun className={`w-5 h-5 ${colorClass || 'text-amber-600 dark:text-amber-400'}`} />;
       case 'Stethoscope': return <Stethoscope {...props} />;
       case 'Clock': return <Clock {...props} />;
-      case 'Coffee': return <Coffee className="w-5 h-5 text-amber-700 dark:text-amber-300" />;
+      case 'Coffee': return <Coffee className={`w-5 h-5 ${colorClass || 'text-amber-700 dark:text-amber-300'}`} />;
       case 'FileText': return <FileText {...props} />;
       case 'Car': return <Car {...props} />;
       case 'Baby': return <Baby {...props} />;
@@ -128,21 +131,21 @@ export const CategoriesGrid: React.FC<CategoriesGridProps> = ({ zone }) => {
   return (
     <div className="space-y-8" dir="rtl">
       
-      {/* Employee Zone Prominent Spotlight: Eilat Hotel Rights */}
+      {/* Employee Zone Prominent Spotlight: Eilat Hotel Rights (High-Contrast Warm Card) */}
       {zone === 'employee' && (
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-l from-amber-600 via-amber-500 to-sky-600 text-white p-6 sm:p-8 shadow-lg border border-amber-400/40">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-l from-amber-50 via-amber-50/90 to-sky-50 dark:from-slate-900 dark:via-amber-950/40 dark:to-slate-900 text-slate-900 dark:text-slate-100 p-6 sm:p-8 shadow-sm border-2 border-amber-300 dark:border-amber-700/70">
           <div className="relative z-10 max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/20 backdrop-blur-md text-xs font-black text-amber-100">
-              <Palmtree className="w-4 h-4 text-amber-300" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-200/80 dark:bg-amber-900/70 border border-amber-300 dark:border-amber-700 text-xs font-black text-amber-950 dark:text-amber-200">
+              <Palmtree className="w-4 h-4 text-amber-800 dark:text-amber-300" />
               <span>עובד או עובדת במלון באילת? הנה מה שהכי חשוב שתדע:</span>
             </div>
 
-            <h3 className="text-xl sm:text-3xl font-black">
+            <h3 className="text-xl sm:text-3xl font-black text-slate-900 dark:text-white">
               זכויות עובדי אילת וענף המלונאות — ישירות וברורות
             </h3>
 
-            <p className="text-amber-50 text-xs sm:text-sm leading-relaxed max-w-2xl">
-              מגיע לך <strong className="text-white underline">383.09 ₪ בחודש</strong> תוספת אילת (ללא תלות בתעודת זהות!), זיכוי מס של עד <strong className="text-white underline">10%</strong> לתושבי העיר, שכר של 8 שעות על 7 שעות ביום מפוצל, ותעריף של 150%-200% בשבתות ובחגים!
+            <p className="text-slate-700 dark:text-slate-200 text-xs sm:text-sm leading-relaxed max-w-2xl">
+              מגיע לך <strong className="text-slate-950 dark:text-amber-300 underline decoration-amber-500 decoration-2">383.09 ₪ בחודש</strong> תוספת אילת (ללא תלות בתעודת זהות!), זיכוי מס של עד <strong className="text-slate-950 dark:text-amber-300 underline decoration-amber-500 decoration-2">10%</strong> לתושבי העיר, שכר של 8 שעות על 7 שעות ביום מפוצל, ותעריף של 150%-200% בשבתות ובחגים!
             </p>
 
             <div className="flex flex-wrap gap-2 pt-1">
@@ -150,8 +153,8 @@ export const CategoriesGrid: React.FC<CategoriesGridProps> = ({ zone }) => {
                 onClick={() => handleCategoryClick('eilat-special')}
                 className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
                   selectedCategory === 'eilat-special'
-                    ? 'bg-slate-900 text-white shadow-md ring-2 ring-white/50'
-                    : 'bg-white/20 hover:bg-white/30 text-white'
+                    ? 'bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 shadow-md ring-2 ring-amber-500/60'
+                    : 'bg-white dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border border-amber-300 dark:border-slate-700'
                 }`}
               >
                 🌴 {selectedCategory === 'eilat-special' ? '✓ מציג זכויות אילת' : 'הצג זכויות אילת'}
@@ -161,8 +164,8 @@ export const CategoriesGrid: React.FC<CategoriesGridProps> = ({ zone }) => {
                 onClick={() => handleCategoryClick('split-shifts')}
                 className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
                   selectedCategory === 'split-shifts'
-                    ? 'bg-slate-900 text-white shadow-md ring-2 ring-white/50'
-                    : 'bg-white/20 hover:bg-white/30 text-white'
+                    ? 'bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 shadow-md ring-2 ring-amber-500/60'
+                    : 'bg-white dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border border-amber-300 dark:border-slate-700'
                 }`}
               >
                 ⏱️ {selectedCategory === 'split-shifts' ? '✓ מציג פיצול משמרות' : 'פיצול משמרות (7=8 שעות)'}
@@ -172,8 +175,8 @@ export const CategoriesGrid: React.FC<CategoriesGridProps> = ({ zone }) => {
                 onClick={() => handleCategoryClick('weekend-holidays')}
                 className={`px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
                   selectedCategory === 'weekend-holidays'
-                    ? 'bg-slate-900 text-white shadow-md ring-2 ring-white/50'
-                    : 'bg-white/20 hover:bg-white/30 text-white'
+                    ? 'bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 shadow-md ring-2 ring-amber-500/60'
+                    : 'bg-white dark:bg-slate-800 hover:bg-amber-100 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border border-amber-300 dark:border-slate-700'
                 }`}
               >
                 🌙 {selectedCategory === 'weekend-holidays' ? '✓ מציג שבתות וחגים' : 'שבתות וחגים במלון'}
@@ -181,7 +184,7 @@ export const CategoriesGrid: React.FC<CategoriesGridProps> = ({ zone }) => {
 
               <button
                 onClick={handleResetFilters}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-black/30 hover:bg-black/40 text-white transition cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white transition cursor-pointer shadow-xs"
               >
                 כל הנושאים והחוקים ({TOPICS_DATA.length})
               </button>
@@ -315,10 +318,12 @@ export const CategoriesGrid: React.FC<CategoriesGridProps> = ({ zone }) => {
               >
                 <div className={`p-2 rounded-xl transition ${
                   isSelected 
-                    ? 'bg-white/20 text-white' 
+                    ? cat.id === 'eilat-special'
+                      ? 'bg-slate-950/15 text-slate-950'
+                      : 'bg-white/20 text-white' 
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:scale-110'
                 }`}>
-                  {renderCategoryIcon(cat.icon)}
+                  {renderCategoryIcon(cat.icon, isSelected, cat.id === 'eilat-special')}
                 </div>
                 
                 <span className="text-xs font-bold leading-tight line-clamp-1">{cat.title}</span>
@@ -337,8 +342,10 @@ export const CategoriesGrid: React.FC<CategoriesGridProps> = ({ zone }) => {
                   )}
                   <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
                     isSelected
-                      ? 'bg-black/20 text-white'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                      ? cat.id === 'eilat-special'
+                        ? 'bg-slate-950 text-amber-300'
+                        : 'bg-slate-950/35 text-white'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                   }`}>
                     {topicCount}
                   </span>
