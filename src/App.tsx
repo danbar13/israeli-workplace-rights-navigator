@@ -205,7 +205,9 @@ export function App() {
       {/* Focused Single-Purpose Screen Area */}
       <main
         id="main-content"
-        className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8"
+        className={`flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 ${
+          activeTab === 'chat' ? 'py-3 sm:py-5' : 'py-5 sm:py-8'
+        }`}
       >
         {activeTab === 'home' && (
           <HomeHub
