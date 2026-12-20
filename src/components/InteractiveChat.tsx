@@ -8,10 +8,9 @@ import {
   AlertTriangle, 
   CheckCircle2, 
   Scale, 
-  HelpCircle,
   RefreshCw,
-  Search,
   ArrowLeft,
+  ArrowRight,
   ListChecks
 } from 'lucide-react';
 import { answerLaborQuestion, AnswerResponse, SuggestedAction } from '../data/qaEngine';
@@ -22,16 +21,23 @@ interface Message {
   sender: 'user' | 'bot';
   text: string;
   answerData?: AnswerResponse;
+  isAiPowered?: boolean;
   timestamp: string;
 }
 
 interface InteractiveChatProps {
   zone?: UserZone;
+  initialQuery?: string;
+  initialQueryKey?: number;
+  onBackHome?: () => void;
   onNavigateAction?: (action: SuggestedAction) => void;
 }
 
 export const InteractiveChat: React.FC<InteractiveChatProps> = ({ 
   zone = 'employee',
+  initialQuery,
+  initialQueryKey = 0,
+  onBackHome,
   onNavigateAction 
 }) => {
   const getWelcomeText = (currentZone: UserZone) =>
@@ -59,6 +65,7 @@ export const InteractiveChat: React.FC<InteractiveChatProps> = ({
   const [inputText, setInputText] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const chatContainerRef = useRef<HTMLDivElement>(null);
+  const lastHandledQueryKeyRef = useRef<number>(0);
 
   const scrollToBottom = () => {
     if (chatContainerRef.current) {
@@ -75,14 +82,14 @@ export const InteractiveChat: React.FC<InteractiveChatProps> = ({
     }
   }, [messages, isProcessing]);
 
-  const handleSendMessage = (textToSend?: string) => {
-    const query = textToSend || inputText;
-    if (!query.trim() || isProcessing) return;
+  const handleSendMessage = async (textToSend?: string) => {
+    const query = (textToSend || inputText).trim().slice(0, 500);
+    if (!query || isProcessing) return;
 
     const userMsg: Message = {
       id: `user-${Date.now()}`,
       sender: 'user',
-      text: query.trim(),
+      text: query,
       timestamp: new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })
     };
 
@@ -90,19 +97,53 @@ export const InteractiveChat: React.FC<InteractiveChatProps> = ({
     if (!textToSend) setInputText('');
     setIsProcessing(true);
 
-    setTimeout(() => {
-      const responseData = answerLaborQuestion(query.trim(), zone);
-      const botMsg: Message = {
-        id: `bot-${Date.now()}`,
-        sender: 'bot',
-        text: responseData.summary,
-        answerData: responseData,
-        timestamp: new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })
-      };
-      setMessages(prev => [...prev, botMsg]);
-      setIsProcessing(false);
-    }, 300);
+    let responseData: AnswerResponse | null = null;
+    let usedAi = false;
+
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 14000);
+      const res = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, zone }),
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.mode === 'ai' && data?.answer?.summary) {
+          responseData = data.answer as AnswerResponse;
+          usedAi = true;
+        }
+      }
+    } catch {
+      // Graceful fallback to local knowledge engine
+    }
+
+    if (!responseData) {
+      responseData = answerLaborQuestion(query, zone);
+    }
+
+    const botMsg: Message = {
+      id: `bot-${Date.now()}`,
+      sender: 'bot',
+      text: responseData.summary,
+      answerData: responseData,
+      isAiPowered: usedAi,
+      timestamp: new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })
+    };
+    setMessages(prev => [...prev, botMsg]);
+    setIsProcessing(false);
   };
+
+  useEffect(() => {
+    if (initialQuery && initialQueryKey > 0 && initialQueryKey !== lastHandledQueryKeyRef.current) {
+      lastHandledQueryKeyRef.current = initialQueryKey;
+      handleSendMessage(initialQuery);
+    }
+  }, [initialQuery, initialQueryKey]);
 
   const handleResetChat = () => {
     setMessages([
@@ -117,6 +158,19 @@ export const InteractiveChat: React.FC<InteractiveChatProps> = ({
 
   return (
     <div className="max-w-4xl mx-auto space-y-4" dir="rtl">
+      {onBackHome && (
+        <div>
+          <button
+            type="button"
+            onClick={onBackHome}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300 transition cursor-pointer"
+          >
+            <ArrowRight className="w-4 h-4" />
+            <span>חזרה לדף הבית</span>
+          </button>
+        </div>
+      )}
+
       {/* Header card */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 transition-colors">
         <div className="flex items-center gap-3">

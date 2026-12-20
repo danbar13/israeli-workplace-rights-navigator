@@ -35,20 +35,22 @@ export type CalculatorTab =
 
 interface CalculatorsProps {
   zone?: UserZone;
-  initialTab?: CalculatorTab;
+  initialTab?: CalculatorTab | null;
   navKey?: number;
+  onBackHome?: () => void;
 }
 
 export const Calculators: React.FC<CalculatorsProps> = ({
   zone = 'employee',
-  initialTab = 'split',
-  navKey = 0
+  initialTab = null,
+  navKey = 0,
+  onBackHome
 }) => {
-  const [activeTab, setActiveTab] = useState<CalculatorTab>(initialTab);
+  const [activeTab, setActiveTab] = useState<CalculatorTab | null>(initialTab);
 
   useEffect(() => {
-    if (initialTab) {
-      setActiveTab(initialTab);
+    if (navKey > 0) {
+      setActiveTab(initialTab ?? null);
     }
   }, [initialTab, navKey]);
 
@@ -187,133 +189,227 @@ export const Calculators: React.FC<CalculatorsProps> = ({
   const baseConvalescenceDays = getConvalescenceDays(convalescenceTenure);
   const convalescencePay = baseConvalescenceDays * 451.50 * (convalescencePosition / 100);
 
+  const calculatorCards: {
+    id: CalculatorTab;
+    title: string;
+    desc: string;
+    group: 'hospitality' | 'general';
+    icon: React.ReactNode;
+    accent: string;
+  }[] = [
+    {
+      id: 'split',
+      title: 'פיצול משמרות (7=8)',
+      desc: 'חשב שכר יום מפוצל, שעות נוספות ובדיקת מנוחה של 8 שעות.',
+      group: 'hospitality',
+      icon: <Split className="w-5 h-5" />,
+      accent: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-900'
+    },
+    {
+      id: 'weekend',
+      title: 'שבת, חג ולילה (150%-200%)',
+      desc: 'חישוב מדויק של משמרת שבת/חג ושעות נוספות לפי הלכת כהן.',
+      group: 'hospitality',
+      icon: <Moon className="w-5 h-5" />,
+      accent: 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-900'
+    },
+    {
+      id: 'eilat_tax',
+      title: 'תוספת אילת וזיכוי מס 10%',
+      desc: 'בדיקת זכאות ל-383.09 ₪ לחודש וחיסכון נטו ממס הכנסה באילת.',
+      group: 'hospitality',
+      icon: <Palmtree className="w-5 h-5" />,
+      accent: 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-900'
+    },
+    {
+      id: 'housing',
+      title: 'תקרות ניכוי מגורים וכלכלה',
+      desc: 'בדוק אם המלון מוריד לך יותר מהמותר בחוק על חדר, חשמל ואוכל.',
+      group: 'hospitality',
+      icon: <Home className="w-5 h-5" />,
+      accent: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900'
+    },
+    {
+      id: 'hotel_pension',
+      title: 'פנסיה וקרן השתלמות מלונות',
+      desc: 'חישוב 6.5% תגמולים, 8.33% פיצויים מלאים ו-7.5% קרן השתלמות.',
+      group: 'hospitality',
+      icon: <PiggyBank className="w-5 h-5" />,
+      accent: 'bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border-brand-200 dark:border-brand-900'
+    },
+    {
+      id: 'convalescence',
+      title: 'דמי הבראה 2026 (451.50 ₪)',
+      desc: 'חשב כמה דמי הבראה מגיעים לך לפי ותק והיקף משרה.',
+      group: 'general',
+      icon: <Coffee className="w-5 h-5" />,
+      accent: 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-900'
+    },
+    {
+      id: 'vacation',
+      title: 'חופשה שנתית',
+      desc: 'בדיקת מספר ימי החופשה השנתיים והצבירה החודשית לפי ותק.',
+      group: 'general',
+      icon: <Sun className="w-5 h-5" />,
+      accent: 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-900'
+    },
+    {
+      id: 'minwage',
+      title: 'שכר מינימום 2026 ונוער',
+      desc: 'תעריפי מבוגר (6,443.85 ₪ / 176 שעות במלון) ומדרגות נוער לפי גיל.',
+      group: 'general',
+      icon: <Coins className="w-5 h-5" />,
+      accent: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900'
+    },
+    {
+      id: 'severance',
+      title: 'פיצויי פיטורים ופטור ממס',
+      desc: 'חישוב חבות פיצויים לפי ותק ותקרת הפטור ממס (13,750 ₪ לשנה).',
+      group: 'general',
+      icon: <Briefcase className="w-5 h-5" />,
+      accent: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+    }
+  ];
+
   return (
     <div className="max-w-5xl mx-auto space-y-6" dir="rtl">
-      
+      {/* Top Breadcrumb Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-3">
+          {onBackHome && (
+            <button
+              type="button"
+              onClick={onBackHome}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300 transition cursor-pointer"
+            >
+              <ArrowRight className="w-4 h-4" />
+              <span>חזרה לדף הבית</span>
+            </button>
+          )}
+          {activeTab && (
+            <>
+              <span className="text-slate-300 dark:text-slate-700">/</span>
+              <button
+                type="button"
+                onClick={() => setActiveTab(null)}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 dark:text-brand-400 hover:underline transition cursor-pointer"
+              >
+                <span>לכל 9 המחשבונים</span>
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+
       {/* Header */}
-      <div className="text-center space-y-2">
-        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white flex items-center justify-center gap-2">
-          <Calculator className="w-8 h-8 text-brand-600 dark:text-brand-400" />
-          <span>מחשבוני שכר וזכויות ענף המלונאות</span>
+      <div className="space-y-1">
+        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white flex items-center gap-2.5">
+          <Calculator className="w-7 h-7 text-brand-600 dark:text-brand-400 shrink-0" />
+          <span>מחשבוני שכר וזכויות</span>
         </h2>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-          כלים אינטראקטיביים מדויקים לחישוב פיצול משמרות, תעריפי שבת, הטבות מס ותוספת אילת, ניכויי מגורים ופנסיה.
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+          {activeTab
+            ? 'הזן את הנתונים שלך כדי לקבל חישוב מיידי, או החלף למחשבון אחר בלחיצה.'
+            : 'בחר את המחשבון שתרצה לבדוק — כל חישוב מתבצע מקומית בדפדפן שלך.'}
         </p>
       </div>
 
-      {/* Tabs */}
-      <div className="flex overflow-x-auto gap-2 p-1.5 bg-slate-200/80 dark:bg-slate-800/80 rounded-2xl scrollbar-none border border-slate-300/60 dark:border-slate-700/60">
-        
-        {/* Hospitality Specific Tabs */}
-        <button
-          onClick={() => setActiveTab('split')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
-            activeTab === 'split'
-              ? 'bg-indigo-600 text-white shadow-xs'
-              : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
-          }`}
-        >
-          <Split className={`w-4 h-4 ${activeTab === 'split' ? 'text-white' : 'text-indigo-600 dark:text-indigo-400'}`} />
-          <span>פיצול משמרות (7=8)</span>
-        </button>
+      {/* Step 1: Clean Visual Calculator Picker Menu (when no specific calculator selected) */}
+      {!activeTab && (
+        <div className="space-y-6">
+          <div className="space-y-3">
+            <h3 className="text-sm font-black text-slate-800 dark:text-slate-200">
+              מחשבוני מלונאות ואילת (5)
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {calculatorCards
+                .filter((c) => c.group === 'hospitality')
+                .map((card) => (
+                  <button
+                    key={card.id}
+                    type="button"
+                    onClick={() => setActiveTab(card.id)}
+                    className="text-right p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-4 cursor-pointer group"
+                  >
+                    <div className="space-y-2.5">
+                      <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center ${card.accent}`}>
+                        {card.icon}
+                      </div>
+                      <h4 className="font-black text-base text-slate-900 dark:text-white group-hover:text-brand-700 dark:group-hover:text-brand-400 transition">
+                        {card.title}
+                      </h4>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {card.desc}
+                      </p>
+                    </div>
+                    <span className="text-xs font-bold text-brand-700 dark:text-brand-400">
+                      פתח מחשבון ←
+                    </span>
+                  </button>
+                ))}
+            </div>
+          </div>
 
-        <button
-          onClick={() => setActiveTab('weekend')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
-            activeTab === 'weekend'
-              ? 'bg-purple-600 text-white shadow-xs'
-              : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
-          }`}
-        >
-          <Moon className={`w-4 h-4 ${activeTab === 'weekend' ? 'text-white' : 'text-purple-600 dark:text-purple-400'}`} />
-          <span>שבת, חג ולילה (150%-200%)</span>
-        </button>
+          <div className="space-y-3">
+            <h3 className="text-sm font-black text-slate-800 dark:text-slate-200">
+              מחשבוני עבודה כלליים (4)
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {calculatorCards
+                .filter((c) => c.group === 'general')
+                .map((card) => (
+                  <button
+                    key={card.id}
+                    type="button"
+                    onClick={() => setActiveTab(card.id)}
+                    className="text-right p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-4 cursor-pointer group"
+                  >
+                    <div className="space-y-2.5">
+                      <div className={`w-11 h-11 rounded-2xl border flex items-center justify-center ${card.accent}`}>
+                        {card.icon}
+                      </div>
+                      <h4 className="font-black text-sm text-slate-900 dark:text-white group-hover:text-brand-700 dark:group-hover:text-brand-400 transition">
+                        {card.title}
+                      </h4>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {card.desc}
+                      </p>
+                    </div>
+                    <span className="text-xs font-bold text-brand-700 dark:text-brand-400">
+                      פתח מחשבון ←
+                    </span>
+                  </button>
+                ))}
+            </div>
+          </div>
+        </div>
+      )}
 
-        <button
-          onClick={() => setActiveTab('eilat_tax')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition cursor-pointer ${
-            activeTab === 'eilat_tax'
-              ? 'bg-amber-400 text-slate-950 shadow-xs'
-              : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
-          }`}
-        >
-          <Palmtree className={`w-4 h-4 ${activeTab === 'eilat_tax' ? 'text-slate-950' : 'text-amber-700 dark:text-amber-400'}`} />
-          <span>הטבות מס ותוספת אילת</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('housing')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
-            activeTab === 'housing'
-              ? 'bg-emerald-700 text-white shadow-xs'
-              : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
-          }`}
-        >
-          <Home className={`w-4 h-4 ${activeTab === 'housing' ? 'text-white' : 'text-emerald-700 dark:text-emerald-400'}`} />
-          <span>ניכויי מגורים וכלכלה</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('hotel_pension')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
-            activeTab === 'hotel_pension'
-              ? 'bg-brand-600 text-white shadow-xs'
-              : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
-          }`}
-        >
-          <PiggyBank className={`w-4 h-4 ${activeTab === 'hotel_pension' ? 'text-white' : 'text-sky-600 dark:text-sky-400'}`} />
-          <span>פנסיה והשתלמות מלונות</span>
-        </button>
-
-        {/* General Tabs */}
-        <button
-          onClick={() => setActiveTab('severance')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
-            activeTab === 'severance'
-              ? 'bg-slate-800 text-white shadow-xs'
-              : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
-          }`}
-        >
-          <Briefcase className="w-4 h-4" />
-          <span>פיצויים כללי</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('convalescence')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
-            activeTab === 'convalescence'
-              ? 'bg-slate-800 text-white shadow-xs'
-              : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
-          }`}
-        >
-          <Coffee className="w-4 h-4" />
-          <span>הבראה 2026</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('vacation')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
-            activeTab === 'vacation'
-              ? 'bg-sky-700 text-white shadow-xs'
-              : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
-          }`}
-        >
-          <Sun className={`w-4 h-4 ${activeTab === 'vacation' ? 'text-white' : 'text-amber-600 dark:text-amber-400'}`} />
-          <span>חופשה שנתית</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('minwage')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
-            activeTab === 'minwage'
-              ? 'bg-emerald-700 text-white shadow-xs'
-              : 'text-slate-700 dark:text-slate-300 hover:bg-white/50 dark:hover:bg-slate-700/50'
-          }`}
-        >
-          <Coins className={`w-4 h-4 ${activeTab === 'minwage' ? 'text-white' : 'text-emerald-600 dark:text-emerald-400'}`} />
-          <span>שכר מינימום 2026 ונוער</span>
-        </button>
-      </div>
+      {/* Step 2: Compact Switcher Bar when a specific calculator is open */}
+      {activeTab && (
+        <div className="flex flex-wrap items-center gap-1.5 p-2 bg-slate-100 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700/60">
+          {calculatorCards.map((card) => {
+            const isSelected = activeTab === card.id;
+            return (
+              <button
+                key={card.id}
+                type="button"
+                onClick={() => setActiveTab(card.id)}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  isSelected
+                    ? card.id === 'eilat_tax'
+                      ? 'bg-amber-400 text-slate-950 shadow-xs font-black'
+                      : 'bg-brand-600 text-white shadow-xs'
+                    : 'text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700'
+                }`}
+              >
+                <span className="shrink-0">{card.icon}</span>
+                <span>{card.title}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Tab 1: Split Shift Calculator */}
       {activeTab === 'split' && (

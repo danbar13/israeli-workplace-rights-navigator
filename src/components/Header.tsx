@@ -2,8 +2,8 @@ import React from 'react';
 import { 
   Scale, 
   MessageSquareText, 
+  Home,
   Calculator, 
-  Search, 
   LayoutGrid, 
   BookOpen, 
   ExternalLink,
@@ -15,9 +15,11 @@ import {
 } from 'lucide-react';
 import { UserZone } from '../data/laborRightsData';
 
+export type MainTab = 'home' | 'chat' | 'categories' | 'calculators' | 'laws';
+
 interface HeaderProps {
-  activeTab: 'categories' | 'chat' | 'calculators' | 'search' | 'laws';
-  setActiveTab: (tab: 'categories' | 'chat' | 'calculators' | 'search' | 'laws') => void;
+  activeTab: MainTab;
+  setActiveTab: (tab: MainTab) => void;
   zone: UserZone;
   setZone: (zone: UserZone) => void;
   onOpenDisclaimer: () => void;
@@ -102,7 +104,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center justify-between gap-2 min-h-[3.75rem] sm:min-h-[4.5rem] py-2">
           
           {/* Logo & Brand */}
-          <div className="flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0 min-w-0" onClick={() => setActiveTab('categories')}>
+          <div className="flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0 min-w-0" onClick={() => setActiveTab('home')}>
             <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-white shadow-md transition-transform duration-200 group-hover:scale-105 flex-shrink-0 ${
               zone === 'employee' 
                 ? 'bg-gradient-to-tr from-amber-800 via-amber-700 to-sky-700 shadow-amber-900/20' 
@@ -141,6 +143,18 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             <button
+              onClick={() => setActiveTab('home')}
+              className={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
+                activeTab === 'home'
+                  ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
+              }`}
+            >
+              <Home className="w-4 h-4 text-slate-600 dark:text-slate-300 shrink-0" />
+              <span>דף הבית</span>
+            </button>
+
+            <button
               onClick={() => setActiveTab('categories')}
               className={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
                 activeTab === 'categories'
@@ -165,18 +179,6 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             <button
-              onClick={() => setActiveTab('search')}
-              className={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
-                activeTab === 'search'
-                  ? 'bg-white dark:bg-slate-700 text-brand-700 dark:text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
-              }`}
-            >
-              <Search className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-              <span>חיפוש וסינון</span>
-            </button>
-
-            <button
               onClick={() => setActiveTab('laws')}
               className={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
                 activeTab === 'laws'
@@ -185,7 +187,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <BookOpen className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
-              <span>הסכם וחוקים</span>
+              <span>חוקים והסכמים</span>
             </button>
           </nav>
 
@@ -248,6 +250,16 @@ export const Header: React.FC<HeaderProps> = ({
             שאל שאלה חופשית
           </button>
           <button
+            onClick={() => setActiveTab('home')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+              activeTab === 'home' 
+                ? 'bg-brand-600 text-white shadow-xs' 
+                : 'text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800'
+            }`}
+          >
+            דף הבית
+          </button>
+          <button
             onClick={() => setActiveTab('categories')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
               activeTab === 'categories' 
@@ -265,17 +277,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : 'text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800'
             }`}
           >
-            מחשבוני שכר ומלונאות
-          </button>
-          <button
-            onClick={() => setActiveTab('search')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
-              activeTab === 'search' 
-                ? 'bg-brand-600 text-white shadow-xs' 
-                : 'text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800'
-            }`}
-          >
-            חיפוש וסינון
+            מחשבוני שכר
           </button>
           <button
             onClick={() => setActiveTab('laws')}
@@ -285,7 +287,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : 'text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800'
             }`}
           >
-            הסכם ענפי וחוקים
+            חוקים והסכמים
           </button>
         </div>
       </div>

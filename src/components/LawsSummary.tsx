@@ -5,9 +5,14 @@ import {
   ExternalLink, 
   Building2, 
   Clock, 
-  FileText
+  FileText,
+  ArrowRight
 } from 'lucide-react';
 import { OFFICIAL_EXTERNAL_LINKS } from '../data/laborRightsData';
+
+interface LawsSummaryProps {
+  onBackHome?: () => void;
+}
 
 interface CoreLawItem {
   name: string;
@@ -18,7 +23,7 @@ interface CoreLawItem {
   kolZchutUrl: string; // Link to Kol Zchut portal
 }
 
-export const LawsSummary: React.FC = () => {
+export const LawsSummary: React.FC<LawsSummaryProps> = ({ onBackHome }) => {
   const coreLaws: CoreLawItem[] = [
     {
       name: 'הסכם קיבוצי כללי בענף המלונאות (2023-2026)',
@@ -154,6 +159,19 @@ export const LawsSummary: React.FC = () => {
 
   return (
     <div className="max-w-5xl mx-auto space-y-8" dir="rtl">
+      {onBackHome && (
+        <div>
+          <button
+            type="button"
+            onClick={onBackHome}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300 transition cursor-pointer"
+          >
+            <ArrowRight className="w-4 h-4" />
+            <span>חזרה לדף הבית</span>
+          </button>
+        </div>
+      )}
+
       {/* Title */}
       <div className="text-center space-y-2">
         <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white flex items-center justify-center gap-2">
