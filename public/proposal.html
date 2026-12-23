@@ -86,13 +86,14 @@
     body {
       background-color: var(--bg-page);
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .page-root {
       background-color: var(--bg-page);
       color: var(--text-primary);
       min-height: 100vh;
+      overflow-x: clip;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -1392,6 +1393,13 @@
     }
 
     /* ========================
+       MOBILE SUB-NAV (Shown only <= 760px)
+    ======================== */
+    .mobile-nav {
+      display: none;
+    }
+
+    /* ========================
        RESPONSIVE
     ======================== */
     @media (max-width: 960px) {
@@ -1410,34 +1418,183 @@
     }
 
     @media (max-width: 760px) {
+      section[id] {
+        scroll-margin-top: 122px;
+      }
+
+      .header-inner {
+        min-height: 62px;
+        gap: 10px;
+      }
+
       .header-nav {
         display: none;
       }
 
+      .mobile-nav {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 8px 16px 10px;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .mobile-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .mobile-nav a {
+        flex-shrink: 0;
+        font-family: var(--font-display);
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        background-color: var(--bg-muted);
+        border: 1px solid var(--border-light);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+
       .brand-logo-img {
-        height: 36px;
+        height: 32px;
+        max-width: 125px;
+      }
+
+      .header-cta {
+        padding: 8px 12px;
+        font-size: 0.82rem;
+      }
+
+      .btn {
+        white-space: normal;
+        text-align: center;
+        padding: 13px 18px;
       }
 
       .section {
         padding-block: 42px;
       }
 
+      .section-top-bar {
+        margin-bottom: 24px;
+        gap: 12px;
+      }
+
       .pricing-card {
-        padding: 30px 22px;
+        padding: 32px 20px 26px;
+      }
+
+      .recommended-badge {
+        right: 18px;
+        font-size: 0.78rem;
+        padding: 5px 12px;
       }
 
       .closing-box {
-        padding: 32px 22px;
+        padding: 30px 20px;
       }
 
       .legal-box {
         flex-direction: column;
         gap: 12px;
+        padding: 18px;
       }
 
       .hero-actions .btn,
-      .contact-actions .btn {
+      .contact-actions .btn,
+      .live-banner .btn,
+      .pricing-cta-row .btn {
         width: 100%;
+      }
+
+      .live-banner {
+        padding: 22px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding-inline: 14px;
+      }
+
+      .brand-logo-img {
+        height: 28px;
+        max-width: 106px;
+      }
+
+      .theme-toggle-btn {
+        padding: 8px 9px;
+      }
+
+      .theme-toggle-btn span {
+        display: none;
+      }
+
+      .header-cta {
+        padding: 8px 10px;
+        font-size: 0.78rem;
+        gap: 5px;
+      }
+
+      .hero-wrap {
+        padding-block: 16px 28px;
+      }
+
+      .hero-card {
+        padding: 24px 16px;
+        border-radius: 18px;
+      }
+
+      .hero-badge {
+        font-size: 0.78rem;
+        padding: 5px 11px;
+      }
+
+      .hero-meta {
+        gap: 12px;
+        font-size: 0.86rem;
+      }
+
+      .mockup-body {
+        padding: 14px 12px;
+      }
+
+      .mockup-whitelabel-bar,
+      .mockup-item {
+        flex-wrap: wrap;
+      }
+
+      .mode-tab {
+        font-size: 0.78rem;
+        padding: 8px 6px;
+      }
+
+      .why-statement {
+        padding: 18px;
+        font-size: 1rem;
+      }
+
+      .comparison-card,
+      .pillar-card,
+      .feature-card {
+        padding: 20px 16px;
+      }
+
+      .feature-card {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .rate-value {
+        font-size: 1.65rem;
+      }
+
+      .contact-details-bar {
+        flex-direction: column;
+        gap: 14px;
       }
     }
 
@@ -1511,6 +1668,14 @@
         </a>
       </div>
     </div>
+
+    <nav class="mobile-nav" aria-label="ניווט מהיר למובייל">
+      <a href="#why">למה</a>
+      <a href="#how">איך</a>
+      <a href="#what">מה מקבלים</a>
+      <a href="#pricing">הצעת הפיילוט</a>
+      <a href="#contact">יצירת קשר</a>
+    </nav>
   </header>
 
   <main>
